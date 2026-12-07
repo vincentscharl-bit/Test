@@ -1,0 +1,24 @@
+# Build
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+.DS_Store
+
+# Signierschlüssel – niemals einchecken
+*.jks
+*.keystore
+keystore.properties
+
+# Großes Sprachmodell: per tools/fetch-model.sh holen
+app/src/main/assets/model/*.zip
+
+# Persönlicher Startinhalt (nur für die eigene Version)
+app/src/main/assets/web/seed.json
+
+# Fertige App-Dateien zum Weitergeben
+dist/

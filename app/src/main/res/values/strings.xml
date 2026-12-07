@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Brain Dump</string>
+    <string name="share_label">In den Brain Dump</string>
+    <string name="tile_label">Brain Dump hört zu</string>
+    <string name="a11y_label">Brain Dump Screenshots</string>
+    <string name="a11y_desc">Macht auf deinen Sprachbefehl („Brain Dump, Uni“) einen Screenshot vom Bildschirm und legt ihn in deiner Mindmap ab. Bei Browsern wird zusätzlich die Adresse der Seite als Quelle gespeichert. Es werden keine Daten gesendet – alles bleibt auf dem Handy.</string>
+</resources>
