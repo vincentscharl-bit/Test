@@ -110,6 +110,19 @@ public class VoiceService extends Service {
         setState("off");
     }
 
+    /** Während einer Aufnahme im Fenster gibt das Zuhören das Mikrofon frei. */
+    static volatile boolean micHeld;
+
+    static void holdMic(boolean hold) {
+        if (micHeld == hold) return;
+        micHeld = hold;
+        VoiceService s = I;
+        if (s != null) {
+            synchronized (s.lock) { s.lock.notifyAll(); }
+            s.main.post(s::refreshFg);
+        }
+    }
+
     static void topicsChanged() {
         VoiceService s = I;
         if (s != null) s.topicsDirty = true;
@@ -128,7 +141,7 @@ public class VoiceService extends Service {
     /** Schwebender Knopf der Bedienungshilfe. */
     static void quickFromButton(Context c) {
         VoiceService s = I;
-        if (s != null && s.run && !s.userPaused) { s.quick = true; return; }
+        if (s != null && s.run && !s.userPaused && !micHeld) { s.quick = true; return; }
         // Ohne Zuhören: sofort in den Eingang legen
         ShotService.capture((shot, err) -> {
             if (shot == null) { notifyError(c, err); return; }
@@ -260,15 +273,15 @@ public class VoiceService extends Service {
             main.post(this::refreshFg);
             Model m = Asr.model(this);
             while (run) {
-                if (userPaused || screenOff) {
+                if (userPaused || screenOff || micHeld) {
                     if (ar != null) { try { ar.stop(); } catch (RuntimeException ignored) {} ar.release(); ar = null; }
                     if (aec != null) { aec.release(); aec = null; }
                     if (g != null && gate) { g.getFinalResult(); gate = false; }
                     endAwait(true);
-                    setState(userPaused ? "paused" : "screen_off");
+                    setState(micHeld ? "rec" : userPaused ? "paused" : "screen_off");
                     main.post(this::refreshFg);
                     synchronized (lock) {
-                        while (run && (userPaused || screenOff)) lock.wait(2000);
+                        while (run && (userPaused || screenOff || micHeld)) lock.wait(2000);
                     }
                     continue;
                 }
@@ -706,14 +719,15 @@ public class VoiceService extends Service {
 
     private Notification fgNotification() {
         String st = state, text;
-        if (userPaused) text = "Pausiert – tippe auf „Weiter“, um wieder zuzuhören.";
+        if (micHeld) text = "Pause, solange du im Fenster aufnimmst.";
+        else if (userPaused) text = "Pausiert – tippe auf „Weiter“, um wieder zuzuhören.";
         else if (st.equals("model")) text = "Sprachmodell wird vorbereitet … (beim ersten Start ca. 20 s)";
         else if (st.startsWith("error:")) text = "Problem: " + st.substring(6);
         else if (!ShotService.enabled(this)) text = "Screenshot-Dienst ist aus – tippe hier und schalte ihn ein.";
         else text = "Sag „Brain Dump, Uni“ – oder nur „Brain Dump“ und dann das Thema.";
         Notification.Builder b = new Notification.Builder(this, CH_LISTEN)
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle(userPaused ? "Brain Dump: Pause" : "Brain Dump hört zu")
+            .setContentTitle(userPaused || micHeld ? "Brain Dump: Pause" : "Brain Dump hört zu")
             .setContentText(text)
             .setStyle(new Notification.BigTextStyle().bigText(text))
             .setOngoing(true)

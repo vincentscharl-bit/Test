@@ -200,6 +200,84 @@ textarea.in{resize:none;overflow:hidden;line-height:1.35}
 .toast.on{opacity:1;transform:translate(-50%,0) rotate(-1deg);pointer-events:auto}
 .toast span{padding:4px 0}
 .toast button{border:0;background:none;color:var(--blue);font-size:17px;padding:6px 10px;min-height:40px;white-space:nowrap}
+/* Aufnahme im Fenster */
+.lpill.rec{color:var(--red);border-color:var(--red)}
+.lpill.rec .dot,.rdot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:breathe 1.2s ease-in-out infinite;flex:none}
+.lpill.rec span{font-variant-numeric:tabular-nums}
+.bn.recn{filter:drop-shadow(0 0 7px rgba(207,58,46,.5))}
+.bn.recn::after{content:"● Aufnahme";position:absolute;top:-13px;right:-8px;background:var(--red);color:#fff;font:15px/1 "Patrick Hand",cursive;padding:4px 8px;border-radius:10px 8px 11px 7px/8px 11px 7px 10px;transform:rotate(3deg)}
+.recp{margin:12px 0;padding:12px 14px 10px;background:var(--n2);box-shadow:2px 3px 0 var(--sh);transform:rotate(-.4deg)}
+.rp-hd{display:flex;align-items:center;gap:8px;font-size:18px}
+.rp-t{margin-left:auto;font:700 28px/1 Caveat,cursive;font-variant-numeric:tabular-nums}
+.rp-lv{height:10px;margin:10px 0 8px;position:relative;background:var(--line);-webkit-mask:var(--wave) 0 0/30px 10px repeat-x;mask:var(--wave) 0 0/30px 10px repeat-x}
+.rp-lv i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .2s}
+.rp-tx{font-size:16px;line-height:1.35;max-height:9.6em;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 10px}
+.rp-tx .par{color:var(--ink2)}
+.rp-bt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recp .muted{margin:8px 0 0;font-size:14.5px}
+/* Audio: Transkript & Stichpunkte */
+.aname{font-size:14px;color:var(--ink2);margin:-2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 2px}
+.atools .btn .i{width:18px;height:18px}
+.atr{margin:4px 0 2px}
+.atr summary{cursor:pointer;color:var(--blue);font-size:16px;min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}
+.atr summary::-webkit-details-marker{display:none}
+.atr summary .i{width:18px;height:18px}
+.atr .in{font-size:16px;border-bottom:1.5px dashed var(--line)!important}
+.jst{font-size:15.5px;color:var(--ink2);display:inline-flex;align-items:center;gap:8px;min-height:38px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .9s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Deep Dive */
+.ddb{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:14px;line-height:1.2;color:var(--blue);border:1.5px solid currentColor;background:var(--paper);border-radius:12px 9px 13px 8px/9px 13px 8px 12px;padding:2px 9px 2px 6px;white-space:nowrap}
+.ddb .i{width:16px;height:16px}
+.ddb.run .i{animation:pulse 1s infinite}
+.dv h4{font:700 25px/1.1 Caveat,cursive;margin:18px 0 6px}
+.dv ul{margin:4px 0 10px;padding-left:22px}
+.dv li{margin:5px 0;font-size:17px;line-height:1.35}
+.dt{font:700 34px/1.05 Caveat,cursive;margin:2px 0 4px;overflow-wrap:anywhere}
+.dq{font:700 27px/1.1 Caveat,cursive;margin:2px 0 8px;overflow-wrap:anywhere}
+.dmeta{font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.dov{background:var(--n1);padding:10px 14px;box-shadow:2px 3px 0 var(--sh);transform:rotate(-.3deg);font-size:17.5px;line-height:1.4;margin:8px 0 14px}
+.rf{display:inline-block;min-width:24px;height:24px;line-height:20px;text-align:center;border:1.5px solid var(--line);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;font-size:13.5px;margin:0 1px;color:var(--blue);background:none;padding:0 5px;vertical-align:1px}
+.nu{display:inline-block;background:var(--hl);color:#2a2925;font-size:13px;line-height:1.3;padding:0 6px;border-radius:8px 6px 9px 5px;margin-right:5px;vertical-align:1px}
+.wf{border:2px solid var(--ink);padding:10px 12px;margin:8px 0 6px;border-radius:8px 14px 10px 12px/12px 8px 14px 10px;font-size:17px}
+.wf .muted{display:block;margin-top:3px}
+.cpt{margin:7px 0;font-size:17px;line-height:1.35}
+.cpt b{font-weight:400;background:linear-gradient(transparent 55%,var(--hls) 55%)}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:16.5px;line-height:1.3;margin:4px 0 10px}
+.tl b{font-weight:400;color:var(--ink2)}
+.srcs{display:flex;flex-direction:column;gap:12px;margin:6px 0 12px}
+.sc{border:1.5px solid var(--line);padding:10px 10px 10px 12px;border-radius:10px 6px 12px 7px/7px 12px 6px 10px;font-size:16px;transition:box-shadow .3s}
+.sc.top{border-color:var(--ink);box-shadow:2px 3px 0 var(--sh)}
+.sc.hl{box-shadow:0 0 0 5px var(--hls)}
+.sc-h{display:flex;gap:8px;align-items:flex-start}
+.sc-n{font:700 24px/1 Caveat,cursive;color:var(--ink2);min-width:18px;padding-top:2px}
+.sc-t{flex:1;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.sc-m{font-size:14px;color:var(--ink2);margin:3px 0 0}
+.sc-b{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);margin:6px 0 0}
+.sc-b .lbl{width:112px;flex:none}
+.bar{flex:none;width:76px;height:8px;background:var(--paper2);border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar.ov i{background:var(--t3)}
+.sc-p{margin:7px 0 2px;font-size:16px;line-height:1.35}
+.vf,.nvf{font-size:13.5px;margin-top:6px}
+.vf{color:var(--green)}.nvf{color:var(--ink2)}
+.dsteps{margin:6px 0 10px}
+.dstep{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:17.5px;color:var(--ink2)}
+.dstep.ok,.dstep.run{color:var(--ink)}
+.dstep .s{width:22px;height:24px;flex:none;display:grid;place-items:center}
+.dstep.ok .s{color:var(--green)}
+.dstep .s .i{width:19px;height:19px}
+.dstep small{display:block;color:var(--ink2);font-size:14.5px;overflow-wrap:anywhere}
+.qlist{font-size:14.5px;color:var(--ink2);margin:4px 0 8px;padding:0 0 0 4px;list-style:none}
+.qlist li{margin:3px 0}
+.qlist li::before{content:"› "}
+.dv details summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.keyrow{display:flex;gap:10px;align-items:center;margin:6px 0 4px}
+.keyrow .in{flex:1;font-family:ui-monospace,monospace;font-size:16px}
+.tst{font-size:15px;margin:2px 0 6px 40px;display:flex;align-items:center;gap:8px}
+.tst.good{color:var(--green)}.tst.bad{color:var(--red)}
+.lb2{display:block;color:var(--ink2);font-size:16px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -265,6 +343,10 @@ const NB = window.Android || (() => {
     delMedia() { }, inbox() { return '[]'; }, claim() { return ''; }, drop() { }, undos() { return '[]'; },
     status() { return JSON.stringify({ preview: true }); }, listen() { }, setPause() { }, setPref() { }, askMic() { }, askNotif() { }, openA11y() { }, openAppInfo() { }, askBattery() { },
     voiceTopics() { }, exportBackup() { toast('Nur in der App.'); }, importBackup() { toast('Nur in der App.'); }, openUrl(u) { window.open(u, '_blank'); }, haptic() { },
+    recStart() { return 'preview'; }, recStop() { }, recState() { return '{"phase":"off"}'; }, recPending() { return '[]'; }, recAck() { },
+    aiStatus() { return '{"key":false,"hint":"","model":"claude-opus-5-5","deep":true}'; }, aiSetKey() { return false; }, aiClearKey() { }, aiSetModel() { }, aiSetDeep() { },
+    aiStart() { return false; }, aiCancel() { }, aiRunning() { return '[]'; }, aiResults() { return '[]'; }, aiAck() { },
+    shareText(t) { try { navigator.clipboard.writeText(t); } catch (e) { } toast('Nur in der App – Text kopiert.'); }, copyText(t) { try { navigator.clipboard.writeText(t); } catch (e) { } },
     _mem: mem,
   };
 })();
@@ -298,6 +380,13 @@ const I = {
   gear: svg(P('M12 9.1a2.9 2.9 0 1 0 .1 0M12 3.6l1.3 2.3 2.6-.6.6 2.6 2.4 1.2-1.1 2.4 1.1 2.4-2.4 1.2-.6 2.6-2.6-.6L12 20.4l-1.3-2.3-2.6.6-.6-2.6-2.4-1.2 1.1-2.4-1.1-2.4 2.4-1.2.6-2.6 2.6.6z')),
   link: svg(P('M10.2 13.8c1.4 1.5 3.5 1.5 4.9.1l2.9-2.9c1.4-1.4 1.4-3.6 0-5s-3.6-1.4-5 0l-1.3 1.3M13.8 10.2c-1.4-1.5-3.5-1.5-4.9-.1L6 13c-1.4 1.4-1.4 3.6 0 5s3.6 1.4 5 0l1.3-1.3')),
   shield: svg(P('M12 3.8c2.4 1.6 4.8 2.3 7.2 2.4-.1 6.2-2.6 10.4-7.2 13.1-4.6-2.7-7.1-6.9-7.2-13.1 2.4-.1 4.8-.8 7.2-2.4z')),
+  dive: svg(P('M10.4 4.6a5.9 5.9 0 1 0 .1 0M14.8 14.9l4.7 4.8M7.7 9.2c.6-1.3 1.7-2 3-2.1')),
+  bullets: svg(P('M9.6 7.2h9.4M9.6 12.1h9.4M9.6 17h6.8') + '<circle class="fl" cx="5.4" cy="7.2" r="1.3"/><circle class="fl" cx="5.4" cy="12.1" r="1.3"/><circle class="fl" cx="5.4" cy="17" r="1.3"/>'),
+  stop: svg('<path class="fl" d="M7.2 7.4c3.2-.3 6.4-.3 9.6 0 .3 3.1.3 6.2 0 9.3-3.2.3-6.4.3-9.6 0-.3-3.1-.3-6.2 0-9.3z"/>'),
+  key: svg(P('M8.2 10.1a3.7 3.7 0 1 0 .1 0M11.9 13.8h7.4M16.6 13.8v2.8M19.1 13.8v2.1')),
+  ext: svg(P('M13.6 5h5.4v5.4M19 5l-7.4 7.4M17.4 13.6v4.9c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1V8.1c0-.6.4-1 1-1h4.9')),
+  share: svg(P('M12 14.9V4.8M8 8.6l4-4 4 4M5.3 12.4v6.7h13.4v-6.7')),
+  refresh: svg(P('M18.4 8.9A7 7 0 0 0 5.4 10.2M5.6 15.1a7 7 0 0 0 13 1M18.8 4.9v4.3h-4.3M5.2 19.1v-4.3h4.3')),
 };
 function smooth(p) {
   const f = q => q[0].toFixed(1) + ' ' + q[1].toFixed(1);
@@ -632,8 +721,8 @@ function srcLabel(src) {
 }
 function nodeHTML(n) {
   if (n.type === 'root') return `<svg class="blob" viewBox="-20 -20 240 160" preserveAspectRatio="none"><path class="f" d="${CLOUD[0]}"/><path d="${CLOUD[1]}"/></svg><div class="tp-t">${esc(n.title || 'Brain Dump')}</div>`;
-  if (n.type === 'topic') return `<svg class="blob" viewBox="-6 -6 212 112" preserveAspectRatio="none"><path class="f" d="${blob(n.id)}"/><path d="${blob(n.id + '~')}"/></svg><div class="tp-t">${esc(n.title) || '<span class="ph">Ohne Titel</span>'}</div><div class="tp-c">${esc(topicCount(n.id))}</div>`;
-  if (n.type === 'head') return `<svg class="blob" viewBox="-6 -6 212 112" preserveAspectRatio="none"><path class="f" d="${blob(n.topic)}"/><path d="${blob(n.topic + '~')}"/></svg><div class="hd-t">${esc(n.title) || '<span class="ph">Ohne Titel</span>'}${I.pen}</div>`;
+  if (n.type === 'topic') return `<svg class="blob" viewBox="-6 -6 212 112" preserveAspectRatio="none"><path class="f" d="${blob(n.id)}"/><path d="${blob(n.id + '~')}"/></svg><div class="tp-t">${esc(n.title) || '<span class="ph">Ohne Titel</span>'}</div><div class="tp-c">${esc(topicCount(n.id))}</div>${ddBadge(n.id, n.dd)}`;
+  if (n.type === 'head') return `<svg class="blob" viewBox="-6 -6 212 112" preserveAspectRatio="none"><path class="f" d="${blob(n.topic)}"/><path d="${blob(n.topic + '~')}"/></svg><div class="hd-t">${esc(n.title) || '<span class="ph">Ohne Titel</span>'}${I.pen}</div>${ddBadge(n.topic, (S.n.get(n.topic) || {}).dd)}`;
   if (n.type === 'img') { const sl = srcLabel(n.src); return imgTag(n.ref, n.w, n.h) + (n.cap ? `<div class="cap">${esc(n.cap)}</div>` : '') + (sl && !n.cap ? `<div class="srcl">${esc(sl)}</div>` : ''); }
   let h = n.title ? `<div class="w-t">${esc(n.title)}</div>` : '';
   for (const b of n.blocks || []) {
@@ -641,7 +730,7 @@ function nodeHTML(n) {
     else if (b.t === 'img') h += `<div class="w-i">${imgTag(b.ref, b.w, b.h)}</div>`;
     else if (b.t === 'audio') h += audHTML(b);
   }
-  return h || '<div class="w-x ph">Leeres Fenster – tippen zum Beschreiben</div>';
+  return (h || '<div class="w-x ph">Leeres Fenster – tippen zum Beschreiben</div>') + ddBadge(n.id, n.dd);
 }
 function place(el, n) {
   const p = DRAGN && DRAGN.id === n.id ? DRAGN : n;
@@ -654,7 +743,7 @@ function renderLayer(L) {
     seen.add(n.id);
     let el = els.get(n.id);
     if (!el) { el = document.createElement('div'); el.dataset.id = n.id; el.tabIndex = 0; el.setAttribute('role', 'button'); ly.nodes.append(el); els.set(n.id, el); }
-    const cls = nodeCls(n) + (B.fresh.has(n.id) ? ' pop' : '') + (B.glow.has(n.id) ? ' glow' : '') + (DRAGN && DRAGN.id === n.id ? ' drag' : '');
+    const cls = nodeCls(n) + (B.fresh.has(n.id) ? ' pop' : '') + (B.glow.has(n.id) ? ' glow' : '') + (DRAGN && DRAGN.id === n.id ? ' drag' : '') + (n.type === 'win' && recOn() && REC.win === n.id ? ' recn' : '');
     if (el.className !== cls) el.className = cls;
     const h = nodeHTML(n);
     if (el._h !== h) { el._h = h; el.innerHTML = h; }
@@ -862,7 +951,7 @@ function initCanvas() {
     if (nEl && LY[L].nodes.contains(nEl)) {
       const n = LY[L].items.find(i => i.id === nEl.dataset.id);
       if (!n) return;
-      G = { m: 'node', id: n.id, el: nEl, n, x0: e.clientX, y0: e.clientY, nx: n.x, ny: n.y, moved: false };
+      G = { m: 'node', id: n.id, el: nEl, n, x0: e.clientX, y0: e.clientY, nx: n.x, ny: n.y, moved: false, tgt: e.target };
       G.lp = setTimeout(() => { if (G && G.m === 'node' && !G.moved) { const g = G; G = null; ptr.clear(); longPress(g); } }, 560);
     } else G = { m: 'pan', x0: e.clientX, y0: e.clientY, cx: c.x, cy: c.y, moved: false };
   });
@@ -895,7 +984,8 @@ function initCanvas() {
     clearTimeout(G.lp);
     const g = G; G = null; cv.classList.remove('panning');
     if (g.m === 'node') {
-      if (g.moved) commitMove(g); else if (e.type === 'pointerup') tapNode(g.id);
+      if (g.moved) commitMove(g);
+      else if (e.type === 'pointerup') { const dd = g.tgt && g.tgt.closest && g.tgt.closest('[data-dd]'); if (dd) diveOpen(dd.dataset.dd); else tapNode(g.id); }
     } else if (!g.moved && e.type === 'pointerup') tapBg(e);
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -1018,42 +1108,108 @@ function moveToTopic(id, tid) {
 function winSheet(id, opt = {}) {
   const n0 = S.n.get(id);
   if (!n0) return;
+  for (const s of SHEETS) if (s.winId === id && !s.closed) return;
   let blocks = clone(n0.blocks || []);
+  const openTr = new Set();
   const sh = openSheet({
     cls: 'ws', onClose: () => { saveTt.flush(); saveB.flush(); if (opt.isNew) dropIfEmpty(id); },
     html: `<div class="sh-hd"><h3>Fenster</h3><button class="btn pri" data-w="close">Fertig</button></div>
 <div class="sh-bd"><input class="in big" id="wT" placeholder="Überschrift" autocomplete="off" maxlength="200" aria-label="Überschrift">
 <div id="wB"></div>
-<div class="wadd"><button class="btn" data-w="text">${I.lines}Text</button><button class="btn" data-w="img">${I.img}Bild</button><button class="btn" data-w="aud">${I.note}Audio</button></div>
+<div id="wR"></div>
+<div class="wadd"><button class="btn" data-w="text">${I.lines}Text</button><button class="btn" data-w="img">${I.img}Bild</button><button class="btn" data-w="rec">${I.mic}Aufnehmen</button><button class="btn" data-w="aud">${I.note}Audio-Datei</button></div>
 <div class="wopt"><span class="lb">Farbe</span><div class="sw" id="wC"></div></div>
 <div class="wopt"><span class="lb">Größe</span><div class="seg" id="wS"></div></div>
 <div class="wopt"><span class="lb">Linie zu</span><select class="sel" id="wP" aria-label="Linie zu"></select></div>
 <div class="wopt"><span class="lb">Thema</span><select class="sel" id="wTp" aria-label="Thema"></select></div>
-<div class="wact"><button class="btn" data-w="child">${I.sub}Unter-Fenster</button><button class="btn danger" data-w="del">${I.trash}Löschen</button></div></div>`
+<div class="wact"><button class="btn" data-w="dive" id="wDv"></button><button class="btn" data-w="child">${I.sub}Unter-Fenster</button><button class="btn danger" data-w="del">${I.trash}Löschen</button></div></div>`
   });
+  sh.winId = id;
   const el = sh.el, T = $('#wT', el), WB = $('#wB', el);
   T.value = n0.title || '';
   const saveTt = debounce(() => upd(id, o => { o.title = T.value; }, { adopt: true }), 350);
   const saveB = debounce(() => upd(id, o => { o.blocks = clone(blocks); }, { adopt: true }), 400);
   const commitB = () => { saveB.cancel(); upd(id, o => { o.blocks = clone(blocks); }, { adopt: true }); };
   T.addEventListener('input', saveTt);
+  // Unter einem Audio: Stichpunkte, Abschreiben, Transkript
+  const audTools = b => {
+    const j = jobBy(id + '/' + b.id), has = typeof b.tr === 'string';
+    let h = b.name ? `<div class="aname">${esc(b.name)}</div>` : '';
+    if (j) h += `<div class="atools"><span class="jst"><i class="spin"></i><span class="jtx">${esc(jobText(j))}</span></span><button class="btn lite sm" data-k="cancel" data-j="${esc(j.id)}">Abbrechen</button></div>`;
+    else if (!has || b.tr) {
+      const again = blocks.some(x => x.t === 'text' && x.from === b.id);
+      h += `<div class="atools"><button class="btn sm" data-k="bul">${I.bullets}${again ? 'Stichpunkte neu' : 'Stichpunkte'}</button>${has ? '' : '<button class="btn lite sm" data-k="tr">Nur abschreiben</button>'}</div>`;
+    }
+    if (has) h += b.tr ? `<details class="atr" data-bid="${esc(b.id)}"${openTr.has(b.id) ? ' open' : ''}><summary>${I.lines}Transkript · ${wcount(b.tr)} Wörter</summary><textarea class="in wtr" rows="3" aria-label="Transkript">${esc(b.tr)}</textarea></details>` : (j ? '' : `<div class="muted">Nichts verstanden. <button class="lnk" data-k="tr">Nochmal abschreiben</button></div>`);
+    return h;
+  };
   const paintB = focusLast => {
-    WB.innerHTML = blocks.map((b, i) => `<div class="wbk" data-i="${i}">${b.t === 'text' ? `<textarea class="in wtx" rows="2" placeholder="Schreib drauf los …" aria-label="Text">${esc(b.text)}</textarea>` : b.t === 'img' ? imgTag(b.ref, b.w, b.h) : audHTML(b)}
-<div class="wbc"><button class="ib sm" data-k="up" aria-label="Nach oben"${i ? '' : ' disabled'}>${I.up}</button><button class="ib sm" data-k="dn" aria-label="Nach unten"${i < blocks.length - 1 ? '' : ' disabled'}>${I.down}</button><button class="ib sm" data-k="rm" aria-label="Entfernen">${I.trash}</button></div></div>`).join('') || '<p class="ph wempty">Noch leer – füg Text, ein Bild oder Audio hinzu.</p>';
-    const tas = $$('.wtx', WB); tas.forEach(autoGrow);
-    if (focusLast && tas.length) tas[tas.length - 1].focus();
+    const act = document.activeElement, kb = act && WB.contains(act) && act.closest('.wbk');
+    const ak = kb ? { bid: kb.dataset.bid, cls: act.classList.contains('wtr') ? '.wtr' : '.wtx', s: act.selectionStart, e: act.selectionEnd } : null;
+    WB.innerHTML = blocks.map((b, i) => `<div class="wbk" data-i="${i}" data-bid="${esc(b.id || '')}">${b.t === 'text' ? `<textarea class="in wtx" rows="2" placeholder="Schreib drauf los …" aria-label="Text">${esc(b.text)}</textarea>` : b.t === 'img' ? imgTag(b.ref, b.w, b.h) : audHTML(b) + audTools(b)}
+<div class="wbc"><button class="ib sm" data-k="up" aria-label="Nach oben"${i ? '' : ' disabled'}>${I.up}</button><button class="ib sm" data-k="dn" aria-label="Nach unten"${i < blocks.length - 1 ? '' : ' disabled'}>${I.down}</button><button class="ib sm" data-k="rm" aria-label="Entfernen">${I.trash}</button></div></div>`).join('') || '<p class="ph wempty">Noch leer – schreib was, füg ein Bild hinzu oder nimm etwas auf.</p>';
+    $$('.wtx, .atr[open] .wtr', WB).forEach(autoGrow);
+    if (focusLast) { const tas = $$('.wtx', WB); if (tas.length) tas[tas.length - 1].focus(); }
+    else if (ak && ak.bid) {
+      const t = $(`.wbk[data-bid="${CSS.escape(ak.bid)}"] ${ak.cls}`, WB);
+      if (t) { t.focus(); try { t.setSelectionRange(ak.s, ak.e); } catch (e) { } }
+    }
     updPlay();
   };
   const paintC = () => { const c = (S.n.get(id) || {}).col || 0; $('#wC', el).innerHTML = ['Papier', 'Gelb', 'Rosa', 'Mint', 'Blau', 'Lila'].map((nm, i) => `<button class="swb nc${i}${c === i ? ' on' : ''}" data-col="${i}" aria-label="${nm}" aria-pressed="${c === i}"></button>`).join(''); };
-  paintB(); paintC(); bindCommon(el, id);
+  const paintDD = () => { const b = $('#wDv', el); if (b) b.innerHTML = ddButton(id); };
+  // Aufnahme-Feld: nur die veränderlichen Teile neu zeichnen, damit die Knöpfe nicht flackern
+  const paintR = () => {
+    const box = $('#wR', el), mine = recOn() && REC.win === id;
+    $('.wadd', el).hidden = mine;
+    if (!mine) { if (box._p) { box._p = ''; box.innerHTML = ''; } return; }
+    const ph = REC.phase;
+    if (box._p !== ph) {
+      box._p = ph;
+      box.innerHTML = ph === 'rec'
+        ? `<div class="recp" role="group" aria-label="Aufnahme"><div class="rp-hd"><i class="rdot"></i><span>Aufnahme läuft</span><span class="rp-t"></span></div><div class="rp-lv"><i></i></div><div class="rp-tx" aria-live="polite"></div><div class="rp-bt"><button class="btn pri" data-w="stop">${I.stop}Stopp &amp; speichern</button><button class="btn lite danger" data-w="discard">Verwerfen</button></div><p class="muted">Läuft weiter, auch wenn du das Blatt schließt oder das Handy sperrst. Mitgeschrieben wird offline.</p></div>`
+        : `<div class="recp"><div class="rp-hd"><i class="spin"></i><span>Wird gespeichert …</span></div><p class="muted">Die Mitschrift wird fertig gemacht.</p></div>`;
+    }
+    if (ph !== 'rec') return;
+    $('.rp-t', box).textContent = fmtClock(REC.sec);
+    $('.rp-lv i', box).style.width = Math.round(clamp(+REC.level || 0, 0, 1) * 100) + '%';
+    const tb = $('.rp-tx', box), fin = REC.text || '', par = REC.partial || '', v = fin + '\u0001' + par + '\u0001' + !!REC.asr;
+    if (tb._v !== v) {
+      tb._v = v;
+      tb.innerHTML = fin || par ? esc(fin) + (par ? ` <span class="par">${esc(par)}</span>` : '') : `<span class="par">${REC.asr ? 'Sprich einfach – die Mitschrift erscheint hier.' : 'Mitschrift startet … (beim ersten Mal ca. 20 Sekunden)'}</span>`;
+      tb.scrollTop = tb.scrollHeight;
+    }
+  };
+  sh.recPaint = paintR;
+  sh.flush = () => { saveTt.flush(); saveB.flush(); };
+  sh.sync = () => {
+    const m = S.n.get(id); if (!m) { sh.close(); return; }
+    blocks = clone(m.blocks || []);
+    if (document.activeElement !== T && T.value !== (m.title || '')) T.value = m.title || '';
+    paintB(); paintDD();
+  };
+  sh.onJobs = j => {
+    if (j && !(j.ctx && (j.ctx.win === id || j.ctx.node === id))) return;
+    if (j && !j.end && j.kind === 'tr' && j.step === 'tr') { const t = $(`.wbk[data-bid="${CSS.escape(j.ctx.blk || '')}"] .jtx`, WB); if (t) { t.textContent = jobText(j); return; } }
+    paintB(); paintDD();
+  };
+  paintB(); paintC(); paintDD(); paintR(); bindCommon(el, id);
   if (opt.isNew) T.focus();
   WB.addEventListener('input', e => {
-    const k = e.target.closest('.wbk'); if (!k || !e.target.matches('.wtx')) return;
-    blocks[+k.dataset.i].text = e.target.value; autoGrow(e.target); saveB();
+    const k = e.target.closest('.wbk'); if (!k) return;
+    const b = blocks[+k.dataset.i]; if (!b) return;
+    if (e.target.matches('.wtx')) b.text = e.target.value;
+    else if (e.target.matches('.wtr')) b.tr = e.target.value;
+    else return;
+    autoGrow(e.target); saveB();
   });
+  WB.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('.atr')) return;
+    if (d.open) { openTr.add(d.dataset.bid); const t = $('.wtr', d); if (t) autoGrow(t); } else openTr.delete(d.dataset.bid);
+  }, true);
   WB.addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if (!b) return;
-    const i = +b.closest('.wbk').dataset.i, k = b.dataset.k;
+    const i = +b.closest('.wbk').dataset.i, k = b.dataset.k, blk = blocks[i];
     saveB.flush();
     if (k === 'up' && i > 0) { [blocks[i - 1], blocks[i]] = [blocks[i], blocks[i - 1]]; commitB(); paintB(); }
     else if (k === 'dn' && i < blocks.length - 1) { [blocks[i + 1], blocks[i]] = [blocks[i], blocks[i + 1]]; commitB(); paintB(); }
@@ -1063,6 +1219,9 @@ function winSheet(id, opt = {}) {
       tx(kind === 'text' ? 'Text entfernt' : kind === 'img' ? 'Bild entfernt' : 'Audio entfernt', () => upd(id, o => { o.blocks = clone(blocks); }, { adopt: true }), { onUndo: () => { const m = S.n.get(id); blocks = clone((m && m.blocks) || []); if (!sh.closed) paintB(); } });
       paintB();
     }
+    else if (k === 'bul' && blk) bulletsFor(id, blk.id);
+    else if (k === 'tr' && blk) { if (transcribe(id, blk.id)) toast('Wird offline abgeschrieben …'); }
+    else if (k === 'cancel') { try { NB.aiCancel(b.dataset.j); } catch (er) { } }
   });
   $('#wC', el).addEventListener('click', e => { const b = e.target.closest('[data-col]'); if (b) { upd(id, o => { o.col = +b.dataset.col; }); paintC(); } });
   el.addEventListener('click', e => {
@@ -1083,6 +1242,10 @@ function winSheet(id, opt = {}) {
       try { const a = await storeAudio(fs[0]); saveB.flush(); blocks.push({ id: rid(), t: 'audio', ref: a.ref, dur: a.dur, name: a.name }); commitB(); if (!sh.closed) paintB(); toast('Audio hinzugefügt'); }
       catch (er) { toast((er && er.message) || 'Das Audio konnte nicht gespeichert werden.'); }
     });
+    else if (w === 'rec') { saveTt.flush(); recStart(id); }
+    else if (w === 'stop') recStop(false);
+    else if (w === 'discard') recStop(true);
+    else if (w === 'dive') { saveTt.flush(); saveB.flush(); diveOpen(id); }
     else if (w === 'child') { sh.close(); addWin(id); }
     else if (w === 'del') {
       sh.close();
@@ -1093,6 +1256,8 @@ function winSheet(id, opt = {}) {
 }
 function dropIfEmpty(id) {
   const n = S.n.get(id);
+  if (recOn() && REC.win === id) return;                       // nimmt gerade auf
+  for (const j of JOBS.values()) if (j.ctx && (j.ctx.win === id || j.ctx.node === id)) return;
   if (n && n.type === 'win' && !(n.title || '').trim() && (n.blocks || []).every(b => b.t === 'text' && !(b.text || '').trim())) del(id);
 }
 function imgSheet(id) {
@@ -1140,9 +1305,10 @@ function topicSheet(id) {
 <div class="sh-bd"><input class="in big" id="tT" placeholder="Name des Themas" maxlength="80" aria-label="Name des Themas">
 <div class="wopt"><span class="lb">Farbe</span><div class="sw" id="tC"></div></div>
 <div class="wopt" style="align-items:flex-start"><span class="lb" style="padding-top:8px">Sprach&shy;befehl</span><div style="flex:1"><input class="in" id="tV" maxlength="60" autocomplete="off" aria-label="So sagst du das Thema"><div class="vstat" id="tVS"></div></div></div>
-<div class="wact">${B.lvl === 'o' ? `<button class="btn" data-w="open">${I.arrow}Reinzoomen</button>` : ''}<button class="btn danger" data-w="del">${I.trash}Thema löschen</button></div></div>`
+<div class="wact">${B.lvl === 'o' ? `<button class="btn" data-w="open">${I.arrow}Reinzoomen</button>` : ''}<button class="btn" data-w="dive" id="tDv">${ddButton(id)}</button><button class="btn danger" data-w="del">${I.trash}Thema löschen</button></div></div>`
   });
   const el = sh.el, T = $('#tT', el), V = $('#tV', el);
+  sh.onJobs = j => { if (!j || (j.ctx && j.ctx.node === id)) { const b = $('#tDv', el); if (b) b.innerHTML = ddButton(id); } };
   T.value = n0.title || ''; V.value = n0.voice || ''; V.placeholder = 'wie der Name';
   const paintV = () => {
     const st = TV[id] || '', t = S.n.get(id) || {};
@@ -1168,6 +1334,7 @@ function topicSheet(id) {
     const w = b.dataset.w;
     if (w === 'close') sh.close();
     else if (w === 'open') { sh.close(); enterTopic(id); }
+    else if (w === 'dive') { saveTt.flush(); diveOpen(id); }
     else if (w === 'del') {
       const cnt = [...S.n.values()].filter(m => m.topic === id).length;
       if (cnt && !(await ask({ title: 'Thema löschen?', text: `„${(S.n.get(id) || {}).title || 'Ohne Titel'}“ und ${cnt === 1 ? 'das Fenster' : `alle ${cnt} Fenster und Bilder`} darin werden gelöscht.`, ok: 'Löschen', danger: true }))) return;
@@ -1368,6 +1535,533 @@ function showNode(nid) {
   openTopic(n.topic, nid);
 }
 
+/* ================= Aufnahme im Fenster ================= */
+let REC = { phase: 'off' };          // Zustand des Aufnahme-Dienstes
+const recOn = () => REC.phase === 'rec' || REC.phase === 'finishing';
+const fmtClock = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(s % 60); };
+function recRead() {
+  try { const r = JSON.parse(NB.recState() || '{}'); if (r && r.phase) REC = r; } catch (e) { }
+  return REC;
+}
+function recStart(win) {
+  const n = S.n.get(win); if (!n) return;
+  if (recOn()) { if (REC.win !== win) toast('Es läuft schon eine Aufnahme.', () => openWin(REC.win), 'Zeigen'); return; }
+  if (!PL.paused) PL.pause();
+  let err = 'start';
+  try { err = NB.recStart(win, n.title || ''); } catch (e) { }
+  if (!err) { REC = { phase: 'rec', id: '', win, sec: 0, level: 0, text: '', partial: '', asr: false }; recChanged(true); try { NB.haptic(); } catch (e) { } return; }
+  toast(err === 'mic' ? 'Erlaube das Mikrofon und tipp dann noch einmal auf „Aufnehmen“.' : err === 'busy' ? 'Es läuft schon eine Aufnahme.' : err === 'preview' ? 'Aufnehmen geht nur in der App.' : 'Die Aufnahme konnte nicht starten.');
+}
+async function recStop(discard) {
+  if (REC.phase !== 'rec') return;
+  if (discard && !(await ask({ title: 'Aufnahme verwerfen?', text: 'Die Aufnahme und ihre Mitschrift werden gelöscht.', ok: 'Verwerfen', danger: true }))) return;
+  try { NB.recStop(!!discard); } catch (e) { }
+}
+function onRec(d) {
+  const was = REC.phase;
+  if (d.type === 'done') { REC = { phase: 'off' }; adoptRec(d.rec); }
+  else if (d.type === 'level') Object.assign(REC, { phase: d.phase, id: d.id, sec: d.sec, level: d.level });
+  else { REC = Object.assign({}, d); delete REC.type; delete REC.message; }
+  if (d.type === 'error') toast(d.message || 'Problem bei der Aufnahme.');
+  else if (d.type === 'discarded') toast('Aufnahme verworfen');
+  recChanged(was !== REC.phase);
+}
+function recChanged(phaseChanged) {
+  renderPill();
+  for (const sh of SHEETS) if (sh.recPaint) sh.recPaint();
+  if (phaseChanged) schedRender();
+}
+// Fertige Aufnahme ins Fenster übernehmen (jede nur einmal)
+function adoptRec(r) {
+  if (!r || !r.id || !r.ref) return;
+  const bid = 'r' + r.id;
+  for (const n of S.n.values()) if ((n.blocks || []).some(b => b.id === bid)) { NB.recAck(r.id); return; }
+  const blk = { id: bid, t: 'audio', ref: r.ref, dur: r.dur || 0, name: r.name || 'Aufnahme', rec: 1 };
+  if (typeof r.tr === 'string' && r.tr.trim()) blk.tr = r.tr.trim();
+  let w = S.n.get(r.win), moved = false;
+  if (!w || w.type !== 'win') {
+    // Das Fenster wurde während der Aufnahme gelöscht: neues Fenster im Eingang
+    const t = ensureTopic('');
+    const sp = freeSpot(t.hx || 0, t.hy || 0, topicBoxes(t.id), 250);
+    w = add({ id: rid(), type: 'win', topic: t.id, parent: t.id, title: r.name || 'Aufnahme', blocks: [], x: sp.x, y: sp.y, col: 0, sz: 'm', rot: rot() });
+    markFresh(w.id); moved = true;
+  }
+  const wid = w.id;
+  winMutate(wid, o => { o.blocks = (o.blocks || []).concat(blk); });
+  NB.recAck(r.id);
+  const open = SHEETS.some(s => s.winId === wid && !s.closed);
+  const msg = moved ? 'Aufnahme im Eingang abgelegt' : blk.tr ? 'Aufnahme gespeichert – mit Mitschrift' : 'Aufnahme gespeichert';
+  if (open) toast(msg, blk.tr ? () => bulletsFor(wid, bid) : null, 'Stichpunkte');
+  else toast(msg, () => openWin(wid), 'Ansehen');
+}
+function recAdoptPending() {
+  let list = [];
+  try { list = JSON.parse(NB.recPending() || '[]'); } catch (e) { }
+  for (const r of list) if (!(recOn() && r.id === REC.id)) adoptRec(r);
+}
+// Änderung an einem Fenster, das vielleicht gerade offen ist: erst die Eingaben im Blatt sichern, danach das Blatt auffrischen
+function winMutate(id, fn, label) {
+  const ws = () => SHEETS.find(s => s.winId === id && !s.closed);
+  const s0 = ws(); if (s0) s0.flush();
+  const h = tx(label || null, () => upd(id, fn, { adopt: true }), { onUndo: () => { const s1 = ws(); if (s1) s1.sync(); } });
+  if (s0) s0.sync();
+  return h;
+}
+function openWin(id) {
+  const n = S.n.get(id);
+  if (!n || n.type !== 'win') return;
+  if (SHEETS.some(s => s.winId === id && !s.closed)) return;
+  for (const sh of [...SHEETS]) sh.close();
+  if (B.lvl === 't' && B.topic === n.topic && !B.anim) { winSheet(id); return; }
+  openTopic(n.topic, id);
+  setTimeout(() => { if (S.n.has(id)) winSheet(id); }, 600);
+}
+
+/* ================= Aufträge: Abschreiben, Stichpunkte, Deep Dive ================= */
+const JOBS = new Map(), JDONE = new Set();
+const CLAUDE_PKG = 'com.anthropic.claude';
+let AIS = { key: false, hint: '', model: 'claude-opus-5-5', deep: true }, AITEST = null;
+const MODELS = [
+  { id: 'claude-opus-5-5', name: 'Opus 5.5', sub: 'Beste Qualität', bul: '1–5 ct', dive: ['0,30–0,80 $', '0,50–1,50 $'] },
+  { id: 'claude-sonnet-5-5', name: 'Sonnet 5.5', sub: 'Sehr gut, etwa halb so teuer', bul: '1–2 ct', dive: ['0,20–0,45 $', '0,30–0,80 $'] },
+  { id: 'claude-haiku-5-5', name: 'Haiku 5.5', sub: 'Schnell und am günstigsten', bul: 'unter 0,1 ct', dive: ['0,08–0,12 $', '0,12–0,20 $'] },
+];
+const jobText = j => j.kind === 'tr' ? 'Wird abgeschrieben …' + (j.detail !== '' && j.detail != null && !isNaN(+j.detail) ? ' ' + (+j.detail) + ' %' : '') : j.kind === 'bullets' ? 'Claude schreibt Stichpunkte …' : 'Läuft …';
+function modelName(id) {
+  const m = MODELS.find(x => x.id === id);
+  if (m) return m.name;
+  const p = String(id || '').replace(/^claude-/, '').split('-').filter(x => x.length < 6);
+  return p.filter(x => !/^\d+$/.test(x)).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(' ') + (p.some(x => /^\d+$/.test(x)) ? ' ' + p.filter(x => /^\d+$/.test(x)).join('.') : '');
+}
+const fmtUsd = v => (+v < 0.01 ? 'unter 0,01' : (+v).toFixed(2).replace('.', ',')) + ' $';
+const clip = (s, m) => (s = String(s || '')).length > m ? s.slice(0, m) + ' …' : s;
+const wcount = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+function aiRead() { try { Object.assign(AIS, JSON.parse(NB.aiStatus() || '{}')); } catch (e) { } return AIS; }
+function jobBy(key, kind) { for (const j of JOBS.values()) if (j.ctx && j.ctx.key === key && (!kind || j.kind === kind)) return j; return null; }
+function aiStart(kind, payload, ctx) {
+  const id = 'j' + rid();
+  let ok = false;
+  try { ok = NB.aiStart(kind, id, JSON.stringify(payload || {}), JSON.stringify(ctx || {})); } catch (e) { }
+  if (!ok) { toast(PREVIEW ? 'Geht nur in der App.' : 'Konnte nicht gestartet werden.'); return null; }
+  const j = { id, kind, ctx: ctx || {}, step: '', detail: '', t0: Date.now(), log: [], seen: [] };
+  JOBS.set(id, j); jobsChanged(j, true);
+  return j;
+}
+// Nach einem Neuladen der Oberfläche: laufende Aufträge vom Handy holen
+function jobsSync() {
+  let run = [];
+  try { run = JSON.parse(NB.aiRunning() || '[]'); } catch (e) { }
+  const live = new Set();
+  let ch = false;
+  for (const r of run) {
+    if (!r || !r.id || JDONE.has(r.id)) continue;
+    live.add(r.id);
+    if (!JOBS.has(r.id)) { JOBS.set(r.id, { id: r.id, kind: r.kind, ctx: r.ctx || {}, step: r.step || '', detail: r.detail || '', t0: Date.now(), log: [], seen: r.step ? [r.step] : [] }); ch = true; }
+  }
+  for (const id of [...JOBS.keys()]) if (!live.has(id)) { JOBS.delete(id); ch = true; }
+  if (ch) jobsChanged(null, true);
+}
+// Fertige Aufträge abholen, die ankamen, während die Oberfläche nicht lief
+function jobsResults() {
+  let res = [];
+  try { res = JSON.parse(NB.aiResults() || '[]'); } catch (e) { }
+  for (const r of res) if (r && r.id) onAiEnd(r);
+}
+function jobsChanged(j, big) {
+  for (const sh of [...SHEETS]) if (sh.onJobs && !sh.closed) sh.onJobs(j);
+  if (big) schedRender();
+}
+function onAi(d) {
+  if (d.type !== 'progress') { onAiEnd(d); return; }
+  let j = JOBS.get(d.id);
+  if (!j) { jobsSync(); j = JOBS.get(d.id); }
+  if (!j) return;
+  j.step = d.step || ''; j.detail = d.detail || '';
+  if (j.step && !j.seen.includes(j.step)) j.seen.push(j.step);
+  if ((j.step === 'search' || j.step === 'fetch') && j.detail) j.log.push([j.step, j.detail]);
+  jobsChanged(j, false);
+}
+function onAiEnd(d) {
+  if (JDONE.has(d.id)) { try { NB.aiAck(d.id); } catch (e) { } return; }
+  JDONE.add(d.id);
+  const j = JOBS.get(d.id); JOBS.delete(d.id);
+  try { applyJob(d); } catch (e) { console.error(e); }
+  try { NB.aiAck(d.id); } catch (e) { }
+  jobsChanged(Object.assign({}, j || { id: d.id, kind: d.kind, ctx: d.ctx || {} }, { end: d }), true);
+}
+function blockOf(win, bid) {
+  const n = S.n.get(win), b = n && n.type === 'win' ? (n.blocks || []).find(x => x.id === bid) : null;
+  return b ? { n, b } : null;
+}
+function glowNode(id) { B.glow.add(id); schedRender(); setTimeout(() => { B.glow.delete(id); schedRender(); }, 1800); }
+function applyJob(d) {
+  const c = d.ctx || {}, r = d.result || {};
+  if (d.kind === 'test') {
+    AITEST = d.type === 'done' ? { st: 'ok', msg: 'Verbunden – ' + (r.name || modelName(AIS.model)) } : { st: 'err', msg: d.message || 'Fehlgeschlagen.' };
+    if (SETSH && !SETSH.closed) SETSH.paint();
+    return;
+  }
+  if (d.type !== 'done') { jobError(d); return; }
+  if (d.kind === 'tr') {
+    const hit = blockOf(c.win, c.blk); if (!hit) return;
+    const t = String(r.text || '').trim();
+    winMutate(c.win, o => { const b = (o.blocks || []).find(x => x.id === c.blk); if (b) b.tr = t; });
+    if (!t) toast('Nichts verstanden – ist auf der Aufnahme Sprache zu hören?');
+    else if (c.then === 'bullets') bulletsFor(c.win, c.blk);
+    else if (c.then === 'share') toast('Transkript fertig', () => handOff(bulletPrompt(t, hit.n.title)), 'An Claude');
+    else toast('Transkript fertig');
+  } else if (d.kind === 'bullets') {
+    if (!blockOf(c.win, c.blk)) return;
+    const txt = (Array.isArray(r.bullets) ? r.bullets : []).map(x => String(x).trim()).filter(Boolean).map(x => '• ' + x).join('\n');
+    if (!txt) return;
+    const open = SHEETS.some(s => s.winId === c.win && !s.closed);
+    winMutate(c.win, o => {
+      const bl = o.blocks || [], ex = bl.find(x => x.t === 'text' && x.from === c.blk);
+      if (ex) ex.text = txt;
+      else { const i = bl.findIndex(x => x.id === c.blk); bl.splice(i < 0 ? bl.length : i + 1, 0, { id: rid(), t: 'text', text: txt, from: c.blk }); }
+      if (!(o.title || '').trim() && r.title) o.title = String(r.title).trim();
+      o.blocks = bl;
+    }, open ? 'Stichpunkte eingefügt' + (r.fallback ? ' (von ' + modelName(r.fallback) + ')' : '') : null);
+    if (!open) { glowNode(c.win); toast('Stichpunkte fertig', () => openWin(c.win), 'Ansehen'); }
+  } else if (d.kind === 'dive') {
+    const n = S.n.get(c.node); if (!n) return;
+    const dd = Object.assign({}, r, { q: c.q || '', deep: !!c.deep });
+    if (n.dd && n.dd.at) dd.prevAt = n.dd.at;
+    tx(null, () => upd(c.node, o => { o.dd = dd; }));
+    for (const sh of SHEETS) if (sh.ddNode === c.node && sh.paint) sh.paint();
+    const ps = SHEETS.find(s => s.diveJob === d.id && !s.closed);
+    if (ps) { ps.close(); dossierSheet(c.node); }
+    else toast('Deep Dive fertig: „' + clip(dd.title || c.q || '', 40) + '“', () => dossierSheet(c.node), 'Ansehen');
+  }
+}
+function jobError(d) {
+  const c = d.ctx || {};
+  if (d.code === 'cancelled') { toast('Abgebrochen'); return; }
+  if (d.kind === 'dive' && SHEETS.some(s => s.diveJob === d.id && !s.closed)) return; // das Fortschrittsblatt zeigt den Fehler
+  const what = d.kind === 'tr' ? 'Abschreiben' : d.kind === 'bullets' ? 'Stichpunkte' : 'Deep Dive';
+  if (d.code === 'nokey') { toast(what + ': Es fehlt der Claude-Schlüssel.', openAiSettings, 'Einrichten'); return; }
+  const again = d.kind === 'tr' ? () => transcribe(c.win, c.blk) : d.kind === 'bullets' ? () => bulletsFor(c.win, c.blk) : () => diveStartSheet(c.node);
+  toast(what + ': ' + (d.message || 'Fehler.'), again, 'Nochmal');
+}
+function transcribe(win, bid, then) {
+  const hit = blockOf(win, bid); if (!hit) return null;
+  if (jobBy(win + '/' + bid)) return null;
+  return aiStart('tr', { ref: hit.b.ref }, { key: win + '/' + bid, win, blk: bid, then: then || '' });
+}
+function bulletsFor(win, bid) {
+  const hit = blockOf(win, bid); if (!hit) return;
+  if (jobBy(win + '/' + bid)) return;
+  aiRead();
+  if (!AIS.key) { noKeySheet('bullets', { win, blk: bid }); return; }
+  if (typeof hit.b.tr !== 'string') { transcribe(win, bid, 'bullets'); return; } // erst abschreiben, dann zusammenfassen
+  if (!hit.b.tr.trim()) { toast('Im Transkript steht nichts, das sich zusammenfassen lässt.'); return; }
+  aiStart('bullets', { transcript: hit.b.tr, context: hit.n.title || '' }, { key: win + '/' + bid, win, blk: bid });
+}
+function handOff(text) { try { NB.shareText(text, CLAUDE_PKG); } catch (e) { } }
+function copyOut(text) { try { NB.copyText(text); } catch (e) { } toast('Kopiert – in Claude einfügen.'); }
+function bulletPrompt(tr, title) {
+  return 'Fasse das Transkript dieser Sprachnotiz' + (title ? ' („' + title + '“)' : '') + ' in kurzen, prägnanten Stichpunkten zusammen: Telegrammstil, höchstens 12 Wörter pro Punkt, nur was wirklich gesagt wurde, offensichtliche Hörfehler korrigieren, Aufgaben als „To-do: …“.\n\nTranskript:\n' + tr;
+}
+function divePrompt(q, ctx) {
+  return 'Mach bitte einen Deep Dive zu „' + q + '“ (Stand heute). Recherchiere im Netz – Artikel, YouTube-Videos, Reddit-Diskussionen und Studien – und vergleiche die Quellen.\n\nGib mir:\n1. Überblick in 2–4 Sätzen\n2. Die 4–8 wichtigsten Punkte, jeweils mit Quelle\n3. Wichtige Begriffe, einfach erklärt\n4. Zeitleiste (falls sinnvoll)\n5. Worin sich die Quellen einig sind und wo sie sich widersprechen\n6. Was nur eine einzige Quelle bringt\n7. Offene Fragen\n8. Quellen-Check: jede Quelle mit Informationsgehalt (0–10), Überschneidung mit den anderen und Kernaussage – und womit ich anfangen sollte (am liebsten ein Video)' + (ctx ? '\n\nDas habe ich mir dazu schon notiert:\n' + ctx : '');
+}
+function openAiSettings() {
+  settingsSheet();
+  setTimeout(() => { const h = SETSH && $('#sAI', SETSH.el); if (h) h.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); }, 330);
+}
+// Ohne API-Schlüssel: einrichten oder an die Claude-App weitergeben
+function noKeySheet(kind, o) {
+  const isB = kind === 'bullets';
+  const hit = isB ? blockOf(o.win, o.blk) : null;
+  const tr = hit && typeof hit.b.tr === 'string' ? hit.b.tr.trim() : '';
+  const needTr = isB && !tr;
+  const prompt = () => isB ? bulletPrompt(tr, hit && hit.n.title) : divePrompt(o.q, o.ctx);
+  const sh = openSheet({
+    cls: 'dlg', html: `<h3 class="dl-t">${isB ? 'Stichpunkte mit Claude' : 'Deep Dive mit Claude'}</h3>
+<p class="dl-x">${isB ? 'Damit die App selbst Stichpunkte schreibt, braucht sie einmalig deinen Claude-API-Schlüssel – pro Aufnahme kostet das meist nur ein paar Cent.' : 'Damit die App selbst recherchiert, braucht sie einmalig deinen Claude-API-Schlüssel.'} Ohne Schlüssel kannst du ${isB ? 'das Transkript' : 'den Auftrag'} an die Claude-App schicken.</p>
+<div class="sh-ft"><button class="btn lite" data-n="copy"${needTr ? ' hidden' : ''}>Kopieren</button><button class="btn" data-n="app">${needTr ? 'Abschreiben, dann an Claude' : 'An Claude-App'}</button><button class="btn pri" data-n="setup">${I.key}Einrichten</button></div>`
+  });
+  sh.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-n]'); if (!b) return;
+    const k = b.dataset.n;
+    sh.close();
+    if (k === 'setup') openAiSettings();
+    else if (k === 'copy') copyOut(prompt());
+    else if (k === 'app') { if (needTr) { if (transcribe(o.win, o.blk, 'share')) toast('Wird abgeschrieben …'); } else handOff(prompt()); }
+  });
+}
+
+/* ================= Deep Dive ================= */
+function winText(n, max = 6000) {
+  const parts = [];
+  if ((n.title || '').trim()) parts.push('Überschrift: ' + n.title.trim());
+  for (const b of n.blocks || []) {
+    if (b.t === 'text' && (b.text || '').trim()) parts.push(b.text.trim());
+    else if (b.t === 'audio' && (b.tr || '').trim()) parts.push('Sprachnotiz: ' + b.tr.trim());
+  }
+  return clip(parts.join('\n\n'), max);
+}
+function topicText(tid, max = 6000) {
+  const parts = [];
+  for (const n of S.n.values()) if (n.topic === tid) {
+    if (n.type === 'win') { const t = winText(n, 500); if (t) parts.push('– ' + t.replace(/\s*\n+\s*/g, ' · ')); }
+    else if (n.type === 'img' && (n.cap || (n.src && n.src.title))) parts.push('– Bild: ' + (n.cap || n.src.title));
+  }
+  return clip(parts.join('\n'), max);
+}
+function slimDD(dd) {
+  return {
+    at: dd.at || '',
+    keyPoints: (Array.isArray(dd.keyPoints) ? dd.keyPoints : []).slice(0, 10).map(k => ({ text: String((k && k.text) || '') })),
+    sources: (Array.isArray(dd.sources) ? dd.sources : []).slice(0, 15).map(s => ({ title: String((s && s.title) || ''), url: String((s && s.url) || ''), outlet: String((s && s.outlet) || '') })),
+  };
+}
+function diveOpen(nid) {
+  const n = S.n.get(nid); if (!n) return;
+  const j = jobBy(nid, 'dive');
+  if (j) diveProgress(j.id);
+  else if (n.dd) dossierSheet(nid);
+  else diveStartSheet(nid);
+}
+function ddButton(nid) {
+  const n = S.n.get(nid) || {}, j = jobBy(nid, 'dive');
+  return j ? '<i class="spin"></i>Deep Dive läuft' : n.dd ? I.dive + 'Dossier' : I.dive + 'Deep Dive';
+}
+const ddBadge = (nid, dd) => { const run = jobBy(nid, 'dive'); return run || dd ? `<div><span class="ddb${run ? ' run' : ''}" data-dd="${esc(nid)}">${I.dive}${run ? 'recherchiert …' : 'Dossier'}</span></div>` : ''; };
+function diveStartSheet(nid, opt = {}) {
+  const n = S.n.get(nid); if (!n) return;
+  const run = jobBy(nid, 'dive'); if (run) { diveProgress(run.id); return; }
+  aiRead();
+  const isWin = n.type === 'win', refresh = !!(opt.refresh && n.dd);
+  const ctx = isWin ? winText(n) : topicText(nid);
+  const first = isWin ? ((n.blocks || []).find(b => b.t === 'text' && (b.text || '').trim()) || {}).text || '' : '';
+  const q0 = (refresh && n.dd.q) || (n.title || '').trim() || first.trim().split('\n')[0].replace(/^[•\-–*]\s*/, '').slice(0, 120);
+  let deep = refresh ? !!n.dd.deep : !!AIS.deep, useCtx = !!ctx;
+  const sh = openSheet({
+    cls: 'ws dv', html: `<div class="sh-hd"><h3>${refresh ? 'Dossier aktualisieren' : 'Deep Dive'}</h3><button class="ib" data-d="x" aria-label="Schließen">${I.x}</button></div>
+<div class="sh-bd"><p class="muted" style="margin-top:2px">${refresh ? 'Claude sucht nach dem neuesten Stand und markiert, was neu ist.' : 'Claude recherchiert im Netz – Artikel, Videos, Reddit, Studien –, vergleicht die Quellen und baut dir ein Dossier.'}</p>
+<label class="lb2" for="dQ">Worum geht’s?</label><input class="in big" id="dQ" maxlength="140" autocomplete="off" enterkeyhint="go" placeholder="Thema" aria-label="Thema des Deep Dive">
+${ctx ? tglHTML('ctx', true, isWin ? 'Fensterinhalt mitschicken' : 'Fenster dieses Themas mitschicken', 'Damit Claude weiß, worum es dir geht. Bilder und Audio bleiben auf dem Handy.') : ''}
+<div class="wopt"><span class="lb">Umfang</span><div class="seg" id="dDeep"></div></div>
+<div id="dInfo"></div></div>
+<div class="sh-ft" id="dFt"></div>`
+  });
+  const el = sh.el, Q = $('#dQ', el);
+  Q.value = q0;
+  const paint = () => {
+    $('#dDeep', el).innerHTML = [['0', 'Kompakt'], ['1', 'Gründlich']].map(([k, l]) => `<button data-deep="${k}" class="${deep === (k === '1') ? 'on' : ''}" aria-pressed="${deep === (k === '1')}">${l}</button>`).join('');
+    const m = MODELS.find(x => x.id === AIS.model) || MODELS[0];
+    $('#dInfo', el).innerHTML = AIS.key
+      ? `<p class="muted">${deep ? 'Gründlich: 8–10 Suchen, 4–6 Seiten gelesen, dauert meist 2–5 Minuten.' : 'Kompakt: 5–7 Suchen, 2–4 Seiten gelesen, dauert meist 1–3 Minuten.'} Mit ${esc(m.name)} grob ${esc(m.dive[deep ? 1 : 0])} – die echten Kosten stehen danach im Dossier. Läuft im Hintergrund weiter.</p>`
+      : `<div class="note tape" style="margin:14px 2px 6px">Für den Deep Dive direkt in der App brauchst du einmalig deinen Claude-API-Schlüssel. Ohne Schlüssel schickst du den Auftrag an die Claude-App.</div>`;
+    $('#dFt', el).innerHTML = AIS.key
+      ? `<button class="btn lite" data-d="app">An Claude-App</button><button class="btn pri" data-d="go">${I.dive}Starten</button>`
+      : `<button class="btn lite" data-d="setup">${I.key}Einrichten</button><button class="btn pri" data-d="app">An Claude-App schicken</button>`;
+  };
+  sh.aiPaint = () => { aiRead(); paint(); };
+  paint();
+  if (!q0) Q.focus();
+  const go = () => {
+    const q = Q.value.trim();
+    if (!q) { Q.focus(); toast('Worüber soll Claude recherchieren?'); return; }
+    const n2 = S.n.get(nid); if (!n2) { sh.close(); return; }
+    const j = aiStart('dive', { topic: q, context: useCtx ? ctx : '', deep, prev: refresh && n2.dd ? slimDD(n2.dd) : null }, { key: nid, node: nid, q, deep });
+    if (!j) return;
+    sh.close(); diveProgress(j.id);
+  };
+  Q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && AIS.key) { e.preventDefault(); go(); } });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-d],[data-deep],[data-tg]'); if (!b) return;
+    if (b.dataset.deep != null) { deep = b.dataset.deep === '1'; paint(); return; }
+    if (b.dataset.tg === 'ctx') { useCtx = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(useCtx)); return; }
+    const k = b.dataset.d;
+    if (k === 'x') sh.close();
+    else if (k === 'go') go();
+    else if (k === 'setup') openAiSettings();
+    else if (k === 'app') { const q = Q.value.trim(); if (!q) { Q.focus(); return; } handOff(divePrompt(q, useCtx ? ctx : '')); }
+  });
+}
+const DSTEPS = [['plan', 'Recherche planen'], ['search', 'Im Netz suchen'], ['fetch', 'Quellen lesen'], ['think', 'Nachdenken & vergleichen'], ['write', 'Dossier schreiben'], ['check', 'Form prüfen']];
+function diveProgress(jid) {
+  const j0 = JOBS.get(jid); if (!j0) return;
+  for (const s of SHEETS) if (s.diveJob === jid && !s.closed) return;
+  let err = null, qOpen = false;
+  const sh = openSheet({
+    cls: 'ws dv', onClose: () => clearInterval(tick),
+    html: `<div class="sh-hd"><h3>Deep Dive läuft</h3><button class="ib" data-d="x" aria-label="Schließen">${I.x}</button></div><div class="sh-bd" id="pB"></div><div class="sh-ft" id="pF"></div>`
+  });
+  sh.diveJob = jid;
+  const el = sh.el, PB = $('#pB', el), PF = $('#pF', el);
+  const foot = () => {
+    PF.innerHTML = err
+      ? (err.code === 'nokey' ? `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="setup">${I.key}Einrichten</button>` : `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="again">${I.refresh}Nochmal</button>`)
+      : `<button class="btn lite danger" data-d="stop">Abbrechen</button><button class="btn pri" data-d="x">Im Hintergrund</button>`;
+  };
+  const paint = () => {
+    if (err) {
+      $('h3', el).textContent = 'Deep Dive';
+      PB.innerHTML = `<p class="dq">„${esc(j0.ctx.q || '')}“</p><div class="note">${esc(err.message || 'Das hat nicht geklappt.')}</div>`;
+      return;
+    }
+    const j = JOBS.get(jid); if (!j) return;
+    const searches = j.log.filter(l => l[0] === 'search'), fetches = j.log.filter(l => l[0] === 'fetch'), cur = j.step || 'plan';
+    const rows = DSTEPS.filter(([k]) => k !== 'check' || j.seen.includes('check')).map(([k, label]) => {
+      const st = k === cur ? 'run' : (j.seen.includes(k) || k === 'plan') ? 'ok' : '';
+      let det = '';
+      if (k === 'search' && searches.length) det = searches.length + (searches.length === 1 ? ' Suche' : ' Suchen') + ' · „' + searches[searches.length - 1][1] + '“';
+      else if (k === 'fetch' && fetches.length) det = fetches.length + (fetches.length === 1 ? ' Seite' : ' Seiten') + ' · ' + fetches[fetches.length - 1][1];
+      else if (k === 'write' && cur === 'write' && +j.detail > 0) det = (j.detail / 1000).toFixed(1).replace('.', ',') + ' k Zeichen';
+      return `<div class="dstep ${st}"><span class="s">${st === 'run' ? '<i class="spin"></i>' : st === 'ok' ? I.check : '·'}</span><span>${esc(label)}${det ? `<small>${esc(det)}</small>` : ''}</span></div>`;
+    }).join('');
+    PB.innerHTML = `<p class="dq">„${esc(j.ctx.q || '')}“</p><div class="dsteps">${rows}</div><p class="muted"><span id="pT">${fmtClock((Date.now() - j.t0) / 1000)}</span> · läuft im Hintergrund weiter, du kannst das Blatt schließen. Meist ${j.ctx.deep ? '2–5' : '1–3'} Minuten.</p>${searches.length ? `<details${qOpen ? ' open' : ''}><summary class="muted">Suchanfragen (${searches.length})</summary><ul class="qlist">${searches.map(s => `<li>${esc(s[1])}</li>`).join('')}</ul></details>` : ''}`;
+  };
+  const tick = setInterval(() => { const j = JOBS.get(jid), t = $('#pT', el); if (j && t) t.textContent = fmtClock((Date.now() - j.t0) / 1000); }, 1000);
+  sh.onJobs = j => {
+    if (j && j.id !== jid) return;
+    if (j && j.end) {
+      if (j.end.type === 'done') return;                 // öffnet das Dossier
+      if (j.end.code === 'cancelled') { sh.close(); return; }
+      err = j.end; foot(); paint(); return;
+    }
+    paint();
+  };
+  el.addEventListener('toggle', e => { if (e.target.matches('details')) qOpen = e.target.open; }, true);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    const k = b.dataset.d;
+    if (k === 'x') sh.close();
+    else if (k === 'stop') { try { NB.aiCancel(jid); } catch (er) { } b.disabled = true; b.textContent = 'Wird abgebrochen …'; }
+    else if (k === 'setup') { sh.close(); openAiSettings(); }
+    else if (k === 'again') { sh.close(); diveStartSheet(j0.ctx.node); }
+  });
+  foot(); paint();
+}
+const TYPEL = { artikel: 'Artikel', video: 'Video', reddit: 'Reddit', studie: 'Studie', blog: 'Blog', offiziell: 'Offizielle Quelle', sonstiges: 'Quelle' };
+const arrOf = v => Array.isArray(v) ? v : [];
+const strOf = v => typeof v === 'string' ? v.trim() : '';
+function dossierHTML(dd) {
+  const srcs = arrOf(dd.sources).filter(s => s && typeof s === 'object');
+  const byI = new Map(srcs.map(s => [+s.i, s]));
+  const ref = i => byI.has(+i) ? `<button class="rf" data-ref="${+i}" aria-label="Quelle ${+i}">${+i}</button>` : '';
+  const list = (a, f) => a.length ? `<ul>${a.map(f).join('')}</ul>` : '';
+  const sec = (title, body) => body ? `<h4>${title}</h4>${body}` : '';
+  const strs = v => arrOf(v).map(strOf).filter(Boolean);
+  const meta = [dd.at ? 'Stand ' + whenText(dd.at) : '', dd.searches ? dd.searches + (dd.searches === 1 ? ' Suche' : ' Suchen') : '', dd.fetches ? dd.fetches + (dd.fetches === 1 ? ' Seite gelesen' : ' Seiten gelesen') : '', dd.cost != null ? 'ca. ' + fmtUsd(dd.cost) : '', dd.model ? modelName(dd.model) : ''].filter(Boolean).join(' · ');
+  const wf = dd.watchFirst && byI.get(+dd.watchFirst.i);
+  let h = `<div class="dt">${esc(strOf(dd.title) || strOf(dd.q) || 'Dossier')}</div><div class="dmeta">${esc(meta)}${dd.fallback ? `<br>Hier ist ${esc(modelName(dd.fallback))} eingesprungen, weil das gewählte Modell abgelehnt hat.` : ''}</div>`;
+  if (strOf(dd.overview)) h += `<div class="dov">${esc(dd.overview)}</div>`;
+  if (wf) h += `<div class="wf"><b>Fang hier an:</b> ${esc(strOf(wf.title) || strOf(wf.outlet) || 'Quelle')} ${ref(wf.i)}${strOf(dd.watchFirst.why) ? `<span class="muted">${esc(dd.watchFirst.why)}</span>` : ''}</div>`;
+  h += sec('Das Wichtigste', list(arrOf(dd.keyPoints).filter(k => k && strOf(k.text)), k => `<li>${k.neu === true ? '<span class="nu">neu</span>' : ''}${esc(k.text)} ${arrOf(k.refs).map(ref).join('')}</li>`));
+  h += sec('Begriffe', arrOf(dd.concepts).filter(c => c && strOf(c.term)).map(c => `<div class="cpt"><b>${esc(c.term)}</b> – ${esc(strOf(c.explain))}</div>`).join(''));
+  const tl = arrOf(dd.timeline).filter(t => t && strOf(t.text));
+  h += sec('Zeitleiste', tl.length ? `<div class="tl">${tl.map(t => `<b>${esc(strOf(t.date))}</b><span>${esc(t.text)}</span>`).join('')}</div>` : '');
+  h += sec('Da sind sich die Quellen einig', list(strs(dd.consensus), x => `<li>${esc(x)}</li>`));
+  h += sec('Umstritten', list(strs(dd.disagreements), x => `<li>${esc(x)}</li>`));
+  h += sec('Steht nur in einer Quelle', list(arrOf(dd.uniqueBits).filter(u => u && strOf(u.text)), u => `<li>${esc(u.text)} ${ref(u.i)}</li>`));
+  h += sec('Offene Fragen', list(strs(dd.openQuestions), x => `<li>${esc(x)}</li>`));
+  if (srcs.length) {
+    h += '<h4>Quellen-Check</h4>';
+    if (strOf(dd.videoOverlap)) h += `<p class="muted">${esc(dd.videoOverlap)}</p>`;
+    h += `<div class="srcs">${srcs.slice().sort((a, b) => (+a.i || 99) - (+b.i || 99)).map(s => srcCard(s, wf)).join('')}</div>`;
+  }
+  const qs = strs(dd.queries);
+  if (qs.length) h += `<details><summary class="muted">Gesucht wurde (${qs.length})</summary><ul class="qlist">${qs.map(q => `<li>${esc(q)}</li>`).join('')}</ul></details>`;
+  return h;
+}
+function srcCard(s, wf) {
+  const sc = clamp(Math.round(+s.infoScore || 0), 0, 10), ov = clamp(Math.round(+s.overlap || 0), 0, 10);
+  const url = /^https?:\/\/[^\s]+$/i.test(strOf(s.url)) ? strOf(s.url) : '';
+  const meta = [strOf(s.outlet), TYPEL[s.type] || '', strOf(s.date), s.niche === true ? 'Nischenquelle' : strOf(s.niche)].filter(Boolean).join(' · ');
+  const uniq = Array.isArray(s.unique) ? s.unique.map(strOf).filter(Boolean).join(' · ') : strOf(s.unique);
+  return `<div class="sc${wf && +wf.i === +s.i ? ' top' : ''}" data-src="${+s.i}">
+<div class="sc-h"><span class="sc-n">${+s.i || '–'}</span><div class="sc-t">${esc(strOf(s.title) || strOf(s.outlet) || hostOf(url) || 'Quelle')}${meta ? `<div class="sc-m">${esc(meta)}</div>` : ''}</div>${url ? `<button class="ib sm" data-url="${esc(url)}" aria-label="Quelle öffnen">${I.ext}</button>` : ''}</div>
+<div class="sc-b"><span class="lbl">Infogehalt</span><span class="bar"><i style="width:${sc * 10}%"></i></span>${sc}/10</div>
+<div class="sc-b"><span class="lbl">Überschneidung</span><span class="bar ov"><i style="width:${ov * 10}%"></i></span>${ov}/10</div>
+${strOf(s.take) ? `<p class="sc-p">${esc(s.take)}</p>` : ''}${uniq ? `<p class="sc-p muted">Nur hier: ${esc(uniq)}</p>` : ''}
+<div class="${s.verified ? 'vf' : 'nvf'}">${s.verified ? '✓ in der Recherche gefunden' : 'Adresse nicht überprüft'}</div></div>`;
+}
+function dossierText(dd) {
+  const out = [strOf(dd.title) || strOf(dd.q) || 'Dossier'];
+  if (strOf(dd.overview)) out.push(dd.overview.trim());
+  const kp = arrOf(dd.keyPoints).filter(k => k && strOf(k.text)).map(k => '• ' + k.text.trim() + (arrOf(k.refs).length ? ' [' + arrOf(k.refs).join(', ') + ']' : ''));
+  if (kp.length) out.push('Das Wichtigste:\n' + kp.join('\n'));
+  const oq = arrOf(dd.openQuestions).map(strOf).filter(Boolean);
+  if (oq.length) out.push('Offene Fragen:\n' + oq.map(x => '• ' + x).join('\n'));
+  const src = arrOf(dd.sources).filter(s => s && strOf(s.url)).map(s => (+s.i || '–') + '. ' + (strOf(s.title) || strOf(s.outlet)) + ' – ' + s.url);
+  if (src.length) out.push('Quellen:\n' + src.join('\n'));
+  return out.join('\n\n');
+}
+function dossierShort(dd) {
+  const out = [];
+  if (strOf(dd.overview)) out.push(dd.overview.trim());
+  const kp = arrOf(dd.keyPoints).filter(k => k && strOf(k.text)).map(k => '• ' + k.text.trim());
+  if (kp.length) out.push(kp.join('\n'));
+  const src = arrOf(dd.sources).filter(s => s && s.verified && strOf(s.url)).slice(0, 6).map(s => '– ' + (strOf(s.outlet) || hostOf(s.url)) + ': ' + s.url);
+  if (src.length) out.push('Quellen:\n' + src.join('\n'));
+  return out.join('\n\n');
+}
+function dossierToNote(nid) {
+  const n = S.n.get(nid); if (!n || !n.dd) return;
+  const txt = dossierShort(n.dd), title = strOf(n.dd.title) || strOf(n.dd.q) || n.title || '';
+  if (n.type === 'win') { winMutate(nid, o => { o.blocks = (o.blocks || []).concat({ id: rid(), t: 'text', text: 'Deep Dive: ' + title + '\n' + txt }); }, 'Ins Fenster übernommen'); return; }
+  const sp = freeSpot(n.hx || 0, n.hy || 0, topicBoxes(nid), 280, 340, 260);
+  let w = null;
+  for (const s of [...SHEETS]) s.close();
+  tx('Als Fenster abgelegt', () => { w = add({ id: rid(), type: 'win', topic: nid, parent: nid, title: 'Deep Dive: ' + title, blocks: [{ id: rid(), t: 'text', text: txt }], x: sp.x, y: sp.y, col: 4, sz: 'l', rot: rot() }); });
+  if (!w) return;
+  markFresh(w.id);
+  const inTopic = B.lvl === 't' && B.topic === nid;
+  openTopic(nid, w.id);
+  if (inTopic) setTimeout(() => ensureVisible('t', w.x, w.y, w.id), 80);
+}
+function dossierSheet(nid) {
+  const n0 = S.n.get(nid); if (!n0 || !n0.dd) return;
+  for (const s of SHEETS) if (s.ddNode === nid && !s.closed) return;
+  const isWin = n0.type === 'win';
+  const sh = openSheet({
+    cls: 'ws dv', html: `<div class="sh-hd"><h3>Dossier</h3><button class="ib" data-d="x" aria-label="Schließen">${I.x}</button></div><div class="sh-bd" id="dB"></div>
+<div class="sh-ft" id="dF"></div>`
+  });
+  sh.ddNode = nid;
+  const el = sh.el, DB = $('#dB', el);
+  const foot = () => {
+    const j = jobBy(nid, 'dive');
+    $('#dF', el).innerHTML = `<button class="ib" data-d="share" aria-label="Dossier teilen">${I.share}</button>` + (j ? `<button class="btn" data-d="prog"><i class="spin"></i>Wird aktualisiert …</button>` : `<button class="btn pri" data-d="ref">${I.refresh}Aktualisieren</button>`);
+  };
+  sh.paint = () => {
+    const n = S.n.get(nid); if (!n || !n.dd) { sh.close(); return; }
+    const top = DB.scrollTop;
+    DB.innerHTML = dossierHTML(n.dd) + `<div class="wact"><button class="btn" data-d="note">${I.lines}${isWin ? 'Ins Fenster übernehmen' : 'Als Fenster ablegen'}</button><button class="btn danger" data-d="del">${I.trash}Löschen</button></div>`;
+    DB.scrollTop = top;
+    foot();
+  };
+  sh.onJobs = j => { if (!j || (j.ctx && j.ctx.node === nid)) foot(); };
+  sh.paint();
+  el.addEventListener('click', async e => {
+    const r = e.target.closest('[data-ref]');
+    if (r) {
+      const card = $(`.sc[data-src="${+r.dataset.ref}"]`, DB);
+      if (card) { card.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); card.classList.add('hl'); setTimeout(() => card.classList.remove('hl'), 1600); }
+      return;
+    }
+    const u = e.target.closest('[data-url]');
+    if (u) { NB.openUrl(u.dataset.url); return; }
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    const k = b.dataset.d, n = S.n.get(nid);
+    if (k === 'x') sh.close();
+    else if (k === 'share' && n && n.dd) { try { NB.shareText(dossierText(n.dd), ''); } catch (er) { } }
+    else if (k === 'ref') { sh.close(); diveStartSheet(nid, { refresh: true }); }
+    else if (k === 'prog') { const j = jobBy(nid, 'dive'); if (j) { sh.close(); diveProgress(j.id); } }
+    else if (k === 'note') { sh.close(); dossierToNote(nid); }
+    else if (k === 'del') {
+      if (!(await ask({ title: 'Dossier löschen?', text: 'Du kannst jederzeit einen neuen Deep Dive starten.', ok: 'Löschen', danger: true }))) return;
+      sh.close();
+      tx('Dossier gelöscht', () => upd(nid, o => { delete o.dd; }));
+    }
+  });
+}
+
 /* ================= Sprachbefehl: Status & Einstellungen ================= */
 let TV = {};               // Themen-Status aus der Spracherkennung
 const checkVoiceSoon = debounce(() => { try { NB.voiceTopics(); } catch (e) { } }, 600);
@@ -1377,27 +2071,38 @@ function listenState() {
   if (!s.mic || !s.a11y) return { cls: 'warn', label: 'einrichten', icon: I.micOff };
   if (!s.listening) return { cls: '', label: 'aus', icon: I.micOff };
   const st = String(s.state || '');
-  if (s.paused || st === 'paused') return { cls: '', label: 'Pause', icon: I.micOff };
+  if (s.paused || st === 'paused' || st === 'rec') return { cls: '', label: 'Pause', icon: I.micOff };
   if (st === 'model') return { cls: 'wait', label: 'lädt …', icon: I.mic };
   if (st.startsWith('error')) return { cls: 'warn', label: 'Problem', icon: I.micOff };
   if (st === 'await') return { cls: 'on wait', label: 'Thema?', icon: I.mic };
   return { cls: 'on', label: 'hört zu', icon: I.mic };
 }
 function renderPill() {
-  const l = listenState(), el = $('#lpill');
-  const h = `${l.icon}<span>${esc(l.label)}</span>${l.cls.includes('on') && !l.cls.includes('wait') ? '<i class="dot"></i>' : ''}`;
-  if (el._h !== h) { el._h = h; el.innerHTML = h; }
-  el.className = 'lpill ' + l.cls;
+  const el = $('#lpill');
+  let h, cls;
+  if (recOn()) {
+    // Während einer Aufnahme: rote Anzeige mit Zeit, Tippen führt zum Fenster
+    h = `<i class="dot"></i><span>${REC.phase === 'finishing' ? 'speichert …' : 'Aufnahme ' + fmtClock(REC.sec)}</span>`;
+    cls = 'lpill rec';
+  } else {
+    const l = listenState();
+    h = `${l.icon}<span>${esc(l.label)}</span>${l.cls.includes('on') && !l.cls.includes('wait') ? '<i class="dot"></i>' : ''}`;
+    cls = 'lpill ' + l.cls;
+  }
+  if (el._h !== h) { el._h = h; el.innerHTML = h; el.setAttribute('aria-label', recOn() ? 'Aufnahme läuft – zum Fenster' : 'Sprachbefehl'); }
+  if (el.className !== cls) el.className = cls;
 }
 const tglHTML = (k, on, label, sub) => `<button class="tgl" role="switch" aria-checked="${!!on}" data-tg="${k}"><span>${label}${sub ? `<small>${sub}</small>` : ''}</span><i></i></button>`;
 let SETSH = null;
 function settingsSheet() {
   if (SETSH && !SETSH.closed) { SETSH.paint(); return; }
   readStatus();
-  const sh = openSheet({ cls: 'ws help', onClose: () => { if (SETSH === sh) SETSH = null; }, html: `<div class="sh-hd"><h3>Sprachbefehl</h3><button class="btn pri" data-s="close">Fertig</button></div><div class="sh-bd" id="sB"></div>` });
+  const sh = openSheet({ cls: 'ws help', onClose: () => { if (SETSH === sh) SETSH = null; }, html: `<div class="sh-hd"><h3>Einstellungen</h3><button class="btn pri" data-s="close">Fertig</button></div><div class="sh-bd" id="sB"></div>` });
   SETSH = sh;
   const B2 = $('#sB', sh.el);
   sh.paint = () => {
+    // Ein halb eingetippter Schlüssel darf beim Neuzeichnen nicht verloren gehen
+    const ki = $('#sKey', B2), kv = ki ? ki.value : '', kf = !!ki && document.activeElement === ki;
     const s = readStatus(), st = String(s.state || '');
     const step = (ok, nr, text, sub, btn) => `<div class="stp${ok ? ' ok' : ''}"><span class="nr">${ok ? '✓' : nr}</span><span class="tx">${text}${sub ? `<small>${sub}</small>` : ''}</span>${ok ? '' : btn}</div>`;
     const a11ySub = s.a11y ? '' : 'In der Liste „Brain Dump Screenshots“ antippen und einschalten.' + (s.sdk >= 33 ? ' <b>Ausgegraut?</b> Dann zuerst App-Info → ⋮ (oben rechts) → „Eingeschränkte Einstellungen zulassen“.' : '');
@@ -1433,16 +2138,24 @@ ${tops.length ? tops.map(t => { const v = TV[t.id] || ''; const good = v.startsW
 ${tglHTML('pauseVideo', s.pauseVideo !== false, 'Video kurz anhalten', 'Bei „Brain Dump“ ohne Thema pausiert das Video, bis du das Thema gesagt hast.')}
 ${tglHTML('aec', s.aec !== false, 'Handy-Ton herausfiltern', 'Echo-Unterdrückung: hilft, wenn das Video über den Lautsprecher läuft. Falls die Erkennung schlecht ist, ausschalten.')}
 ${tglHTML('button', !!s.button, 'Knopf für Screenshot ohne Stimme', 'Schwebender Bedienungshilfe-Knopf: tippen → Screenshot → Thema sagen (oder Eingang).')}
+${aiSection(step)}
 <h4>Sicherung</h4>
 <p class="muted">Alles liegt nur auf diesem Handy. Sichere ab und zu – z. B. vor einem Handywechsel.</p>
 <div class="wadd"><button class="btn" data-s="export">Sicherung speichern</button><button class="btn" data-s="import">Wiederherstellen</button></div>
-<p class="muted">Brain Dump ${esc(s.version || '')} · Spracherkennung offline (Vosk) · keine Internetverbindung nötig.</p>`;
+<p class="muted">Brain Dump ${esc(s.version || '')} · Spracherkennung und Mitschrift offline (Vosk) · Internet nur für Stichpunkte und Deep Dive mit Claude.</p>`;
+    const k2 = $('#sKey', B2);
+    if (k2 && kv) k2.value = kv;
+    if (k2 && kf) k2.focus();
   };
   sh.paint();
   checkVoiceSoon();
+  sh.aiPaint = () => sh.paint();
+  sh.el.addEventListener('keydown', e => { if (e.target.id === 'sKey' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = $('[data-s=aikey]', sh.el); if (b) b.click(); } });
   sh.el.addEventListener('click', async e => {
-    const b = e.target.closest('[data-s],[data-tg],[data-sens],[data-vt]'); if (!b) return;
+    const b = e.target.closest('[data-s],[data-tg],[data-sens],[data-vt],[data-model],[data-aideep]'); if (!b) return;
     if (b.dataset.vt) { topicSheet(b.dataset.vt); return; }
+    if (b.dataset.model) { try { NB.aiSetModel(b.dataset.model); } catch (er) { } AITEST = null; sh.paint(); return; }
+    if (b.dataset.aideep != null) { try { NB.aiSetDeep(b.dataset.aideep === '1'); } catch (er) { } sh.paint(); return; }
     if (b.dataset.sens != null) { NB.setPref('sens', b.dataset.sens); setTimeout(sh.paint, 80); return; }
     if (b.dataset.tg) {
       const on = b.getAttribute('aria-checked') !== 'true', k = b.dataset.tg;
@@ -1464,16 +2177,51 @@ ${tglHTML('button', !!s.button, 'Knopf für Screenshot ohne Stimme', 'Schwebende
     else if (k === 'appinfo') NB.openAppInfo();
     else if (k === 'battery') NB.askBattery();
     else if (k === 'export') { saveNow(); NB.exportBackup(); }
+    else if (k === 'aikey') {
+      const inp = $('#sKey', sh.el), v = ((inp && inp.value) || '').trim();
+      if (!v) { if (inp) inp.focus(); return; }
+      let ok = false;
+      try { ok = NB.aiSetKey(v); } catch (er) { }
+      if (!ok) { toast('Das sieht nicht wie ein Claude-API-Schlüssel aus – er beginnt mit „sk-ant-“.'); return; }
+      inp.value = '';
+      AITEST = { st: 'run' };
+      if (!aiStart('test', {}, { key: 'test' })) AITEST = null;
+      toast('Schlüssel gespeichert');
+      for (const x of [...SHEETS]) if (x.aiPaint && !x.closed) x.aiPaint();
+    }
+    else if (k === 'aitest') { if (jobBy('test')) return; AITEST = { st: 'run' }; if (!aiStart('test', {}, { key: 'test' })) AITEST = null; sh.paint(); }
+    else if (k === 'aidel') {
+      if (!(await ask({ title: 'Schlüssel entfernen?', text: 'Stichpunkte und Deep Dive gehen dann nur noch über die Claude-App.', ok: 'Entfernen', danger: true }))) return;
+      try { NB.aiClearKey(); } catch (er) { }
+      AITEST = null;
+      for (const x of [...SHEETS]) if (x.aiPaint && !x.closed) x.aiPaint();
+    }
+    else if (k === 'console') NB.openUrl('https://console.anthropic.com/settings/keys');
     else if (k === 'import') {
       if (await ask({ title: 'Sicherung wiederherstellen?', text: 'Deine jetzige Mindmap wird durch die Sicherung ersetzt.', ok: 'Auswählen', danger: true })) { saveNow(); NB.importBackup(); }
     }
   });
 }
 
+function aiSection(step) {
+  const a = aiRead(), mm = MODELS.find(x => x.id === a.model) || MODELS[0];
+  const t = AITEST ? `<div class="tst ${AITEST.st === 'ok' ? 'good' : AITEST.st === 'err' ? 'bad' : ''}">${AITEST.st === 'run' ? '<i class="spin"></i>Verbindung wird getestet …' : (AITEST.st === 'ok' ? '✓ ' : '') + esc(AITEST.msg || '')}</div>` : '';
+  return `<h4 id="sAI">Claude: Stichpunkte &amp; Deep Dive</h4>
+<p class="muted">Für „Stichpunkte“ und „Deep Dive“ nutzt die App Claude mit deinem eigenen API-Schlüssel. Alles andere läuft weiter offline.</p>
+${a.key
+    ? step(true, '', 'API-Schlüssel gespeichert', '…' + esc(a.hint || '') + ' · verschlüsselt, nur auf diesem Handy', '') + t + `<div class="wadd" style="margin:4px 0 8px 40px"><button class="btn sm" data-s="aitest">Verbindung testen</button><button class="btn lite sm danger" data-s="aidel">Entfernen</button></div>`
+    : `<div class="keyrow"><input class="in" id="sKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Claude-API-Schlüssel"><button class="btn sm pri" data-s="aikey">Speichern</button></div>${t}
+<p class="muted">So bekommst du einen: in der Claude Console anmelden → „API Keys“ → „Create Key“, kopieren und hier einfügen. Bezahlt wird nach Verbrauch über Guthaben in der Console – unabhängig von einem Claude-Abo.</p>
+<button class="btn lite sm" data-s="console">${I.ext}Console öffnen</button>`}
+<div class="wopt" style="align-items:flex-start"><span class="lb" style="padding-top:8px">Modell</span><div style="flex:1"><div class="seg">${MODELS.map(m => `<button data-model="${m.id}" class="${mm.id === m.id ? 'on' : ''}" aria-pressed="${mm.id === m.id}">${m.name}</button>`).join('')}</div><p class="muted" style="margin:6px 0 0">${esc(mm.sub)}. Grob: Stichpunkte ${esc(mm.bul)}, Deep Dive ${esc(mm.dive[0].replace(' $', ''))} $ (kompakt) bis ${esc(mm.dive[1])} (gründlich).</p></div></div>
+<div class="wopt"><span class="lb">Deep Dive</span><div class="seg">${[['0', 'Kompakt'], ['1', 'Gründlich']].map(([k, l]) => `<button data-aideep="${k}" class="${!!a.deep === (k === '1') ? 'on' : ''}" aria-pressed="${!!a.deep === (k === '1')}">${l}</button>`).join('')}</div></div>
+<p class="muted">Datenschutz: Erst wenn du „Stichpunkte“ oder „Deep Dive“ antippst, geht Text an Anthropic – das Transkript bzw. das Thema und auf Wunsch der Fensterinhalt. Audio, Bilder und Screenshots verlassen das Handy nicht. Lehnt das gewählte Modell eine Anfrage ab, springt automatisch ein anderes Claude-Modell ein; das steht dann beim Ergebnis.</p>`;
+}
+
 /* ================= Native Ereignisse ================= */
 window.__native = (type, data) => {
   if (type === 'inbox') pumpInbox();
-  else if (type === 'resume') { readStatus(); renderPill(); pumpInbox(); if (SETSH && !SETSH.closed) SETSH.paint(); }
+  else if (type === 'resume') { readStatus(); syncNative(); pumpInbox(); if (SETSH && !SETSH.closed) SETSH.paint(); }
   else if (type === 'pause') saveNow();
   else if (type === 'state' || type === 'perm') { readStatus(); renderPill(); if (SETSH && !SETSH.closed) SETSH.paint(); if (type === 'perm') checkVoiceSoon(); }
   else if (type === 'topics') {
@@ -1482,7 +2230,9 @@ window.__native = (type, data) => {
     for (const sh of SHEETS) if (sh.paintV) sh.paintV();
   }
   else if (type === 'heard') toast(data === '+neu' ? 'Gehört: „Brain Dump, neues Thema …“ – klappt! Außerhalb der App gibt es dazu einen Screenshot.' : `Gehört: „Brain Dump${data ? ', ' + data : ''}“ – klappt! Außerhalb der App gibt es dazu einen Screenshot.`);
-  else if (type === 'show') { pendingShow = data; pumpInbox(); }
+  else if (type === 'show') { const v = String(data || ''); if (v.startsWith('w:')) openWin(v.slice(2)); else { pendingShow = v; pumpInbox(); } }
+  else if (type === 'rec') { let d = null; try { d = JSON.parse(data); } catch (e) { } if (d) onRec(d); }
+  else if (type === 'ai') { let d = null; try { d = JSON.parse(data); } catch (e) { } if (d) onAi(d); }
   else if (type === 'setup') settingsSheet();
   else if (type === 'toast') toast(String(data || ''));
 };
@@ -1495,22 +2245,34 @@ window.__back = () => {
 /* ================= Start ================= */
 let rq = 0;
 function schedRender() { if (!rq) rq = requestAnimationFrame(() => { rq = 0; renderBrain(); }); }
+// Abgleich mit dem Handy: Aufnahme, fertige Aufnahmen, laufende und fertige Aufträge
+function syncNative() {
+  const was = REC.phase;
+  recRead(); recChanged(was !== REC.phase);
+  recAdoptPending();
+  aiRead(); jobsSync(); jobsResults();
+}
 function boot() {
   $('#bBack').innerHTML = I.chevL;
   $('#bSet').innerHTML = I.gear;
   $('#bSet').addEventListener('click', settingsSheet);
-  $('#lpill').addEventListener('click', settingsSheet);
+  $('#lpill').addEventListener('click', () => { if (recOn() && REC.win && S.n.has(REC.win)) openWin(REC.win); else settingsSheet(); });
   initCanvas();
   addEventListener('resize', () => schedRender());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); else { readStatus(); renderPill(); pumpInbox(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); else { readStatus(); syncNative(); pumpInbox(); } });
   load();
   readStatus(); renderPill();
   renderBrain();
   try { NB.ready(); } catch (e) { }
   pumpInbox();
+  syncNative();
   if (/[?&]restored=/.test(location.search)) { toast('Sicherung wiederhergestellt.'); history.replaceState(null, '', location.pathname); }
   else if (!PREVIEW && !lsGet('setup1') && (!ST.mic || !ST.a11y)) { lsSet('setup1', '1'); setTimeout(settingsSheet, 400); }
-  setInterval(() => { if (!document.hidden) { readStatus(); renderPill(); } }, 4000);
+  setInterval(() => {
+    if (document.hidden) return;
+    readStatus();
+    if (recOn()) { const was = REC.phase; recRead(); recChanged(was !== REC.phase); } else renderPill();
+  }, 4000);
 }
 boot();
 }

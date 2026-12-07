@@ -44,6 +44,8 @@ public class MainActivity extends Activity {
     final ExecutorService bg = Executors.newSingleThreadExecutor();
     private Runnable inboxCb;
     private VoiceService.Events eventsCb;
+    private RecService.Events recCb;
+    private Ai.Events aiCb;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -69,6 +71,8 @@ public class MainActivity extends Activity {
         web.loadUrl("https://" + HOST + "/web/index.html");
         Inbox.onChange = inboxCb = () -> js("window.__native&&__native('inbox')");
         VoiceService.events = eventsCb = (type, data) -> js("window.__native&&__native(" + Store.jsonStr(type) + "," + Store.jsonStr(data) + ")");
+        RecService.events = recCb = json -> js("window.__native&&__native('rec'," + Store.jsonStr(json) + ")");
+        Ai.events = aiCb = json -> js("window.__native&&__native('ai'," + Store.jsonStr(json) + ")");
         handleIntent(getIntent());
     }
 
@@ -99,6 +103,8 @@ public class MainActivity extends Activity {
         // Nur die eigenen Verbindungen lösen (eine neuere Instanz könnte schon laufen)
         if (Inbox.onChange == inboxCb) Inbox.onChange = null;
         if (VoiceService.events == eventsCb) VoiceService.events = null;
+        if (RecService.events == recCb) RecService.events = null;
+        if (Ai.events == aiCb) Ai.events = null;
         bg.shutdown();
         web.destroy();
         super.onDestroy();
@@ -286,7 +292,17 @@ public class MainActivity extends Activity {
                     if (!Store.safeName(name)) return notFound();
                     File f = new File(Store.dir(MainActivity.this, path.startsWith("/media/") ? "media" : "inbox"), name);
                     if (!f.isFile()) return notFound();
-                    return ok(mime(name), new FileInputStream(f), "max-age=31536000, immutable");
+                    String range = r.getRequestHeaders() == null ? null : header(r.getRequestHeaders(), "Range");
+                    if (range != null) {
+                        WebResourceResponse part = partial(mime(name), f, range);
+                        if (part != null) return part;
+                    }
+                    WebResourceResponse full = ok(mime(name), new FileInputStream(f), "max-age=31536000, immutable");
+                    Map<String, String> h = new HashMap<>(full.getResponseHeaders());
+                    h.put("Accept-Ranges", "bytes");
+                    h.put("Content-Length", String.valueOf(f.length()));
+                    full.setResponseHeaders(h);
+                    return full;
                 }
             } catch (IOException e) {
                 return notFound();
@@ -304,6 +320,57 @@ public class MainActivity extends Activity {
         WebResourceResponse r = new WebResourceResponse(mime, mime.startsWith("text/") || mime.contains("javascript") || mime.contains("json") ? "utf-8" : null, in);
         Map<String, String> h = new HashMap<>();
         h.put("Cache-Control", cache);
+        h.put("Access-Control-Allow-Origin", "https://" + HOST);
+        r.setResponseHeaders(h);
+        return r;
+    }
+
+    private static String header(Map<String, String> h, String name) {
+        for (Map.Entry<String, String> e : h.entrySet()) if (name.equalsIgnoreCase(e.getKey())) return e.getValue();
+        return null;
+    }
+
+    /** Teilantwort (206) für Range-Anfragen, damit sich Audio spulen lässt. */
+    private static WebResourceResponse partial(String mime, File f, String range) throws IOException {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("bytes=(\\d*)-(\\d*)").matcher(range.trim());
+        if (!m.matches()) return null;
+        long len = f.length();
+        long start, end;
+        if (m.group(1).isEmpty()) {
+            if (m.group(2).isEmpty()) return null;
+            start = Math.max(0, len - Long.parseLong(m.group(2)));
+            end = len - 1;
+        } else {
+            start = Long.parseLong(m.group(1));
+            end = m.group(2).isEmpty() ? len - 1 : Math.min(len - 1, Long.parseLong(m.group(2)));
+        }
+        if (start >= len || end < start) return null;
+        java.io.RandomAccessFile raf = new java.io.RandomAccessFile(f, "r");
+        raf.seek(start);
+        final long count = end - start + 1;
+        InputStream in = new InputStream() {
+            long left = count;
+            @Override public int read() throws IOException {
+                if (left <= 0) return -1;
+                int b = raf.read();
+                if (b >= 0) left--;
+                return b;
+            }
+            @Override public int read(byte[] b, int off, int n) throws IOException {
+                if (left <= 0) return -1;
+                int k = raf.read(b, off, (int) Math.min(n, left));
+                if (k > 0) left -= k;
+                return k;
+            }
+            @Override public void close() throws IOException { raf.close(); }
+        };
+        WebResourceResponse r = new WebResourceResponse(mime, null, in);
+        r.setStatusCodeAndReasonPhrase(206, "Partial Content");
+        Map<String, String> h = new HashMap<>();
+        h.put("Content-Range", "bytes " + start + "-" + end + "/" + len);
+        h.put("Content-Length", String.valueOf(count));
+        h.put("Accept-Ranges", "bytes");
+        h.put("Cache-Control", "max-age=31536000, immutable");
         h.put("Access-Control-Allow-Origin", "https://" + HOST);
         r.setResponseHeaders(h);
         return r;
@@ -327,6 +394,12 @@ public class MainActivity extends Activity {
         if (n.endsWith(".png")) return "image/png";
         if (n.endsWith(".webp")) return "image/webp";
         if (n.endsWith(".gif")) return "image/gif";
+        if (n.endsWith(".m4a") || n.endsWith(".mp4")) return "audio/mp4";
+        if (n.endsWith(".mp3")) return "audio/mpeg";
+        if (n.endsWith(".wav")) return "audio/wav";
+        if (n.endsWith(".ogg") || n.endsWith(".opus")) return "audio/ogg";
+        if (n.endsWith(".aac")) return "audio/aac";
+        if (n.endsWith(".webm")) return "audio/webm";
         String ext = MimeTypeMap.getFileExtensionFromUrl(n);
         String m = ext == null ? null : MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
         return m == null ? "application/octet-stream" : m;

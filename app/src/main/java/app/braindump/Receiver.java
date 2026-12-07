@@ -7,7 +7,8 @@ import android.content.Intent;
 /** Knöpfe in den Benachrichtigungen. */
 public class Receiver extends BroadcastReceiver {
     static final String UNDO = "app.braindump.UNDO", PAUSE = "app.braindump.N_PAUSE", RESUME = "app.braindump.N_RESUME",
-        STOP = "app.braindump.N_STOP", ASK_INBOX = "app.braindump.ASK_INBOX", ASK_CANCEL = "app.braindump.ASK_CANCEL";
+        STOP = "app.braindump.N_STOP", ASK_INBOX = "app.braindump.ASK_INBOX", ASK_CANCEL = "app.braindump.ASK_CANCEL",
+        REC_STOP = "app.braindump.REC_STOP", REC_DISCARD = "app.braindump.REC_DISCARD";
 
     @Override
     public void onReceive(Context c, Intent i) {
@@ -28,6 +29,8 @@ public class Receiver extends BroadcastReceiver {
             case STOP: VoiceService.stop(c); ListenTile.refresh(c); break;
             case ASK_INBOX: if (s != null) s.askButton(true); VoiceService.nm(c).cancel(VoiceService.NID_ASK); break;
             case ASK_CANCEL: if (s != null) s.askButton(false); VoiceService.nm(c).cancel(VoiceService.NID_ASK); break;
+            case REC_STOP: RecService.stop(false); break;
+            case REC_DISCARD: RecService.stop(true); break;
             default: break;
         }
     }

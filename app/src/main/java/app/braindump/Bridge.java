@@ -227,6 +227,90 @@ final class Bridge {
         });
     }
 
+    // ------------------------------------------------------------------ Aufnahme im Fenster
+
+    /** @return "" wenn gestartet, sonst Grund: mic | busy | start */
+    @JavascriptInterface
+    public String recStart(String win, String title) {
+        String err = RecService.start(a, win, title);
+        if ("mic".equals(err)) askMic();
+        return err == null ? "" : err;
+    }
+
+    @JavascriptInterface
+    public void recStop(boolean discard) { RecService.stop(discard); }
+
+    @JavascriptInterface
+    public String recState() { return RecService.state(); }
+
+    @JavascriptInterface
+    public String recPending() { return RecService.pending(a); }
+
+    @JavascriptInterface
+    public void recAck(String id) { RecService.ack(a, id); }
+
+    // ------------------------------------------------------------------ Claude & Mitschrift
+
+    @JavascriptInterface
+    public String aiStatus() { return Ai.status(a); }
+
+    @JavascriptInterface
+    public boolean aiSetKey(String key) { return Ai.setKey(a, key); }
+
+    @JavascriptInterface
+    public void aiClearKey() { Ai.clearKey(a); }
+
+    @JavascriptInterface
+    public void aiSetModel(String m) { Ai.setModel(a, m); }
+
+    @JavascriptInterface
+    public void aiSetDeep(boolean d) { Ai.setDeep(a, d); }
+
+    /** kind: test | bullets | dive | tr – Antworten kommen als __native('ai', json). */
+    @JavascriptInterface
+    public boolean aiStart(String kind, String id, String payload, String ctx) {
+        if (!"test".equals(kind) && !"bullets".equals(kind) && !"dive".equals(kind) && !"tr".equals(kind)) return false;
+        return Ai.start(a, kind, id, payload, ctx);
+    }
+
+    @JavascriptInterface
+    public void aiCancel(String id) { Ai.cancel(id); }
+
+    @JavascriptInterface
+    public String aiRunning() { return Ai.running(); }
+
+    @JavascriptInterface
+    public String aiResults() { return Ai.results(a); }
+
+    @JavascriptInterface
+    public void aiAck(String id) { Ai.ack(a, id); }
+
+    /** Text an eine andere App geben (z. B. an die Claude-App), sonst Auswahl anzeigen. */
+    @JavascriptInterface
+    public void shareText(String text, String preferPkg) {
+        if (text == null || text.isEmpty()) return;
+        a.runOnUiThread(() -> {
+            Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+            if (preferPkg != null && preferPkg.matches("[a-z][a-z0-9_.]{2,100}")) {
+                try {
+                    a.startActivity(new Intent(i).setPackage(preferPkg));
+                    return;
+                } catch (ActivityNotFoundException ignored) {
+                }
+            }
+            try { a.startActivity(Intent.createChooser(i, "Senden an …")); } catch (ActivityNotFoundException ignored) {}
+        });
+    }
+
+    @JavascriptInterface
+    public void copyText(String text) {
+        if (text == null) return;
+        a.runOnUiThread(() -> {
+            android.content.ClipboardManager cm = a.getSystemService(android.content.ClipboardManager.class);
+            if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("Brain Dump", text));
+        });
+    }
+
     // ------------------------------------------------------------------ Sonstiges
 
     @JavascriptInterface
