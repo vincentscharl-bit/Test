@@ -111,6 +111,16 @@ final class Ai {
         if (Claude.knownModel(m)) Store.prefs(c).edit().putString("ai_model", m).apply();
     }
 
+    /** Eigenes Modell für den Deep Dive (ab Werk Haiku), unabhängig von dem für die Stichpunkte. */
+    static String diveModel(Context c) {
+        String m = Store.prefs(c).getString("ai_dive_model", Claude.DIVE_DEFAULT_MODEL);
+        return Claude.knownModel(m) ? m : Claude.DIVE_DEFAULT_MODEL;
+    }
+
+    static void setDiveModel(Context c, String m) {
+        if (Claude.knownModel(m)) Store.prefs(c).edit().putString("ai_dive_model", m).apply();
+    }
+
     static boolean deep(Context c) { return Store.prefs(c).getBoolean("ai_deep", true); }
 
     static void setDeep(Context c, boolean d) { Store.prefs(c).edit().putBoolean("ai_deep", d).apply(); }
@@ -122,6 +132,7 @@ final class Ai {
             o.put("key", has);
             o.put("hint", has ? Store.prefs(c).getString("ai_hint", "") : "");
             o.put("model", model(c));
+            o.put("diveModel", diveModel(c));
             o.put("deep", deep(c));
         } catch (JSONException ignored) {
         }
@@ -175,7 +186,9 @@ final class Ai {
             } else {
                 String key = key(c);
                 if (key == null) throw new Claude.Failure("nokey", "Kein API-Schlüssel eingerichtet. Trag ihn unter Einstellungen → Claude ein.");
-                try (Claude cl = new Claude(key, in.optString("model", model(c)), null)) {
+                String m = in.optString("model", "");
+                if (!Claude.knownModel(m)) m = "dive".equals(j.kind) ? diveModel(c) : model(c);
+                try (Claude cl = new Claude(key, m, null)) {
                     j.claude = cl;
                     if (j.cancel.get()) throw new Claude.Failure("cancelled", "Abgebrochen.");
                     switch (j.kind) {

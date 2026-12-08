@@ -64,11 +64,12 @@ final class Claude implements AutoCloseable {
 
     static final String OPUS = "claude-opus-5-5", SONNET = "claude-sonnet-5-5", HAIKU = "claude-haiku-5-5";
     static final String DEFAULT_MODEL = OPUS;
+    /** Deep Dive ab Werk mit Haiku: viele Such-Durchgänge, daher das günstigste Modell. */
+    static final String DIVE_DEFAULT_MODEL = HAIKU;
 
     static boolean knownModel(String m) { return OPUS.equals(m) || SONNET.equals(m) || HAIKU.equals(m); }
 
-    /** US-Dollar je 1 Mio. Tokens (Eingabe, Ausgabe) – nur für die Kostenschätzung. */
-    /** US-Dollar je Million Tokens: Eingabe, Ausgabe, Lesen aus dem Cache. */
+    /** US-Dollar je Million Tokens (Eingabe, Ausgabe, Lesen aus dem Cache) – nur für die Kostenschätzung. */
     static double[] price(String model) {
         String m = model == null ? "" : model;
         if (m.startsWith(SONNET)) return new double[]{2.00, 10.00, 0.10};
@@ -533,7 +534,9 @@ final class Claude implements AutoCloseable {
 
     private void checkStop(BetaMessage m) throws Failure {
         if (isStop(m, BetaStopReason.REFUSAL))
-            throw new Failure("refusal", "Claude hat diese Anfrage aus Sicherheitsgründen abgelehnt.");
+            throw new Failure("refusal", HAIKU.equals(model)
+                ? "Haiku hat diese Anfrage aus Sicherheitsgründen abgelehnt. Bei Haiku springt kein anderes Modell ein – mit Opus 5.5 klappt es meist."
+                : "Claude hat diese Anfrage aus Sicherheitsgründen abgelehnt.");
         if (isStop(m, BetaStopReason.MODEL_CONTEXT_WINDOW_EXCEEDED))
             throw new Failure("toolong", "Das war zu viel Text auf einmal. Bitte mit weniger Inhalt versuchen.");
     }
@@ -627,6 +630,8 @@ final class Claude implements AutoCloseable {
 
     private static double usd(String model, long in, long out, long cacheWrite, long cacheRead) {
         double[] p = price(model);
+        // Haiku kostet das Fünffache, sobald eine Anfrage mehr als 100.000 Tokens Eingabe hat
+        if (model != null && model.startsWith(HAIKU) && in + cacheWrite + cacheRead > 100_000) p = new double[]{0.50, 2.50, 0.05};
         return (in * p[0] + cacheWrite * p[0] * 1.25 + cacheRead * p[2] + out * p[1]) / 1e6;
     }
 

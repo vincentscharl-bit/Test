@@ -344,7 +344,7 @@ const NB = window.Android || (() => {
     status() { return JSON.stringify({ preview: true }); }, listen() { }, setPause() { }, setPref() { }, askMic() { }, askNotif() { }, openA11y() { }, openAppInfo() { }, askBattery() { },
     voiceTopics() { }, exportBackup() { toast('Nur in der App.'); }, importBackup() { toast('Nur in der App.'); }, openUrl(u) { window.open(u, '_blank'); }, haptic() { },
     recStart() { return 'preview'; }, recStop() { }, recState() { return '{"phase":"off"}'; }, recPending() { return '[]'; }, recAck() { },
-    aiStatus() { return '{"key":false,"hint":"","model":"claude-opus-5-5","deep":true}'; }, aiSetKey() { return false; }, aiClearKey() { }, aiSetModel() { }, aiSetDeep() { },
+    aiStatus() { return '{"key":false,"hint":"","model":"claude-opus-5-5","diveModel":"claude-haiku-5-5","deep":true}'; }, aiSetKey() { return false; }, aiClearKey() { }, aiSetModel() { }, aiSetDiveModel() { }, aiSetDeep() { },
     aiStart() { return false; }, aiCancel() { }, aiRunning() { return '[]'; }, aiResults() { return '[]'; }, aiAck() { },
     shareText(t) { try { navigator.clipboard.writeText(t); } catch (e) { } toast('Nur in der App – Text kopiert.'); }, copyText(t) { try { navigator.clipboard.writeText(t); } catch (e) { } },
     _mem: mem,
@@ -1620,7 +1620,8 @@ function openWin(id) {
 /* ================= Aufträge: Abschreiben, Stichpunkte, Deep Dive ================= */
 const JOBS = new Map(), JDONE = new Set();
 const CLAUDE_PKG = 'com.anthropic.claude';
-let AIS = { key: false, hint: '', model: 'claude-opus-5-5', deep: true }, AITEST = null;
+let AIS = { key: false, hint: '', model: 'claude-opus-5-5', diveModel: 'claude-haiku-5-5', deep: true }, AITEST = null;
+const OPUS_ID = 'claude-opus-5-5', HAIKU_ID = 'claude-haiku-5-5';
 const MODELS = [
   { id: 'claude-opus-5-5', name: 'Opus 5.5', sub: 'Beste Qualität', bul: '1–5 ct', dive: ['0,30–0,80 $', '0,50–1,50 $'] },
   { id: 'claude-sonnet-5-5', name: 'Sonnet 5.5', sub: 'Sehr gut, etwa halb so teuer', bul: '1–2 ct', dive: ['0,20–0,45 $', '0,30–0,80 $'] },
@@ -1741,7 +1742,8 @@ function jobError(d) {
   if (d.kind === 'dive' && SHEETS.some(s => s.diveJob === d.id && !s.closed)) return; // das Fortschrittsblatt zeigt den Fehler
   const what = d.kind === 'tr' ? 'Abschreiben' : d.kind === 'bullets' ? 'Stichpunkte' : 'Deep Dive';
   if (d.code === 'nokey') { toast(what + ': Es fehlt der Claude-Schlüssel.', openAiSettings, 'Einrichten'); return; }
-  const again = d.kind === 'tr' ? () => transcribe(c.win, c.blk) : d.kind === 'bullets' ? () => bulletsFor(c.win, c.blk) : () => diveStartSheet(c.node);
+  if (d.kind === 'dive' && d.code === 'refusal' && c.model === HAIKU_ID) { toast(what + ': ' + (d.message || 'Abgelehnt.'), () => diveStartSheet(c.node, diveAgain(c, OPUS_ID)), 'Mit Opus'); return; }
+  const again = d.kind === 'tr' ? () => transcribe(c.win, c.blk) : d.kind === 'bullets' ? () => bulletsFor(c.win, c.blk) : () => diveStartSheet(c.node, diveAgain(c));
   toast(what + ': ' + (d.message || 'Fehler.'), again, 'Nochmal');
 }
 function transcribe(win, bid, then) {
@@ -1829,6 +1831,8 @@ function ddButton(nid) {
   return j ? '<i class="spin"></i>Deep Dive läuft' : n.dd ? I.dive + 'Dossier' : I.dive + 'Deep Dive';
 }
 const ddBadge = (nid, dd) => { const run = jobBy(nid, 'dive'); return run || dd ? `<div><span class="ddb${run ? ' run' : ''}" data-dd="${esc(nid)}">${I.dive}${run ? 'recherchiert …' : 'Dossier'}</span></div>` : ''; };
+// Für „Nochmal“: dieselbe Frage, derselbe Umfang, auf Wunsch ein anderes Modell
+const diveAgain = (c, model) => ({ q: c.q, deep: c.deep, refresh: !!c.refresh, model: model || c.model });
 function diveStartSheet(nid, opt = {}) {
   const n = S.n.get(nid); if (!n) return;
   const run = jobBy(nid, 'dive'); if (run) { diveProgress(run.id); return; }
@@ -1836,14 +1840,16 @@ function diveStartSheet(nid, opt = {}) {
   const isWin = n.type === 'win', refresh = !!(opt.refresh && n.dd);
   const ctx = isWin ? winText(n) : topicText(nid);
   const first = isWin ? ((n.blocks || []).find(b => b.t === 'text' && (b.text || '').trim()) || {}).text || '' : '';
-  const q0 = (refresh && n.dd.q) || (n.title || '').trim() || first.trim().split('\n')[0].replace(/^[•\-–*]\s*/, '').slice(0, 120);
-  let deep = refresh ? !!n.dd.deep : !!AIS.deep, useCtx = !!ctx;
+  const q0 = (opt.q || '').trim() || (refresh && n.dd.q) || (n.title || '').trim() || first.trim().split('\n')[0].replace(/^[•\-–*]\s*/, '').slice(0, 120);
+  let deep = opt.deep != null ? !!opt.deep : refresh ? !!n.dd.deep : !!AIS.deep, useCtx = !!ctx;
+  let model = (MODELS.find(x => x.id === (opt.model || AIS.diveModel)) || MODELS.find(x => x.id === HAIKU_ID)).id;
   const sh = openSheet({
     cls: 'ws dv', html: `<div class="sh-hd"><h3>${refresh ? 'Dossier aktualisieren' : 'Deep Dive'}</h3><button class="ib" data-d="x" aria-label="Schließen">${I.x}</button></div>
 <div class="sh-bd"><p class="muted" style="margin-top:2px">${refresh ? 'Claude sucht nach dem neuesten Stand und markiert, was neu ist.' : 'Claude recherchiert im Netz – Artikel, Videos, Reddit, Studien –, vergleicht die Quellen und baut dir ein Dossier.'}</p>
 <label class="lb2" for="dQ">Worum geht’s?</label><input class="in big" id="dQ" maxlength="140" autocomplete="off" enterkeyhint="go" placeholder="Thema" aria-label="Thema des Deep Dive">
 ${ctx ? tglHTML('ctx', true, isWin ? 'Fensterinhalt mitschicken' : 'Fenster dieses Themas mitschicken', 'Damit Claude weiß, worum es dir geht. Bilder und Audio bleiben auf dem Handy.') : ''}
 <div class="wopt"><span class="lb">Umfang</span><div class="seg" id="dDeep"></div></div>
+<div class="wopt" id="dModelRow"><span class="lb">Modell</span><div class="seg" id="dModel"></div></div>
 <div id="dInfo"></div></div>
 <div class="sh-ft" id="dFt"></div>`
   });
@@ -1851,7 +1857,9 @@ ${ctx ? tglHTML('ctx', true, isWin ? 'Fensterinhalt mitschicken' : 'Fenster dies
   Q.value = q0;
   const paint = () => {
     $('#dDeep', el).innerHTML = [['0', 'Kompakt'], ['1', 'Gründlich']].map(([k, l]) => `<button data-deep="${k}" class="${deep === (k === '1') ? 'on' : ''}" aria-pressed="${deep === (k === '1')}">${l}</button>`).join('');
-    const m = MODELS.find(x => x.id === AIS.model) || MODELS[0];
+    const m = MODELS.find(x => x.id === model) || MODELS[0];
+    $('#dModelRow', el).hidden = !AIS.key;
+    $('#dModel', el).innerHTML = MODELS.map(x => `<button data-dmodel="${x.id}" class="${x.id === model ? 'on' : ''}" aria-pressed="${x.id === model}">${x.name}</button>`).join('');
     $('#dInfo', el).innerHTML = AIS.key
       ? `<p class="muted">${deep ? 'Gründlich: 8–10 Suchen, 4–6 Seiten gelesen, dauert meist 2–5 Minuten.' : 'Kompakt: 5–7 Suchen, 2–4 Seiten gelesen, dauert meist 1–3 Minuten.'} Mit ${esc(m.name)} grob ${esc(m.dive[deep ? 1 : 0])} – die echten Kosten stehen danach im Dossier. Läuft im Hintergrund weiter.</p>`
       : `<div class="note tape" style="margin:14px 2px 6px">Für den Deep Dive direkt in der App brauchst du einmalig deinen Claude-API-Schlüssel. Ohne Schlüssel schickst du den Auftrag an die Claude-App.</div>`;
@@ -1866,14 +1874,15 @@ ${ctx ? tglHTML('ctx', true, isWin ? 'Fensterinhalt mitschicken' : 'Fenster dies
     const q = Q.value.trim();
     if (!q) { Q.focus(); toast('Worüber soll Claude recherchieren?'); return; }
     const n2 = S.n.get(nid); if (!n2) { sh.close(); return; }
-    const j = aiStart('dive', { topic: q, context: useCtx ? ctx : '', deep, prev: refresh && n2.dd ? slimDD(n2.dd) : null }, { key: nid, node: nid, q, deep });
+    const j = aiStart('dive', { topic: q, context: useCtx ? ctx : '', deep, model, prev: refresh && n2.dd ? slimDD(n2.dd) : null }, { key: nid, node: nid, q, deep, model, refresh });
     if (!j) return;
     sh.close(); diveProgress(j.id);
   };
   Q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && AIS.key) { e.preventDefault(); go(); } });
   el.addEventListener('click', e => {
-    const b = e.target.closest('[data-d],[data-deep],[data-tg]'); if (!b) return;
+    const b = e.target.closest('[data-d],[data-deep],[data-dmodel],[data-tg]'); if (!b) return;
     if (b.dataset.deep != null) { deep = b.dataset.deep === '1'; paint(); return; }
+    if (b.dataset.dmodel) { model = b.dataset.dmodel; paint(); return; }
     if (b.dataset.tg === 'ctx') { useCtx = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(useCtx)); return; }
     const k = b.dataset.d;
     if (k === 'x') sh.close();
@@ -1895,7 +1904,9 @@ function diveProgress(jid) {
   const el = sh.el, PB = $('#pB', el), PF = $('#pF', el);
   const foot = () => {
     PF.innerHTML = err
-      ? (err.code === 'nokey' ? `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="setup">${I.key}Einrichten</button>` : `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="again">${I.refresh}Nochmal</button>`)
+      ? (err.code === 'nokey' ? `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="setup">${I.key}Einrichten</button>`
+        : err.code === 'refusal' && j0.ctx.model === HAIKU_ID ? `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="opus">${I.refresh}Mit Opus 5.5 nochmal</button>`
+        : `<button class="btn lite" data-d="x">Schließen</button><button class="btn pri" data-d="again">${I.refresh}Nochmal</button>`)
       : `<button class="btn lite danger" data-d="stop">Abbrechen</button><button class="btn pri" data-d="x">Im Hintergrund</button>`;
   };
   const paint = () => {
@@ -1933,7 +1944,8 @@ function diveProgress(jid) {
     if (k === 'x') sh.close();
     else if (k === 'stop') { try { NB.aiCancel(jid); } catch (er) { } b.disabled = true; b.textContent = 'Wird abgebrochen …'; }
     else if (k === 'setup') { sh.close(); openAiSettings(); }
-    else if (k === 'again') { sh.close(); diveStartSheet(j0.ctx.node); }
+    else if (k === 'again') { sh.close(); diveStartSheet(j0.ctx.node, diveAgain(j0.ctx)); }
+    else if (k === 'opus') { sh.close(); diveStartSheet(j0.ctx.node, diveAgain(j0.ctx, OPUS_ID)); }
   });
   foot(); paint();
 }
@@ -2152,9 +2164,10 @@ ${aiSection(step)}
   sh.aiPaint = () => sh.paint();
   sh.el.addEventListener('keydown', e => { if (e.target.id === 'sKey' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = $('[data-s=aikey]', sh.el); if (b) b.click(); } });
   sh.el.addEventListener('click', async e => {
-    const b = e.target.closest('[data-s],[data-tg],[data-sens],[data-vt],[data-model],[data-aideep]'); if (!b) return;
+    const b = e.target.closest('[data-s],[data-tg],[data-sens],[data-vt],[data-model],[data-divemodel],[data-aideep]'); if (!b) return;
     if (b.dataset.vt) { topicSheet(b.dataset.vt); return; }
     if (b.dataset.model) { try { NB.aiSetModel(b.dataset.model); } catch (er) { } AITEST = null; sh.paint(); return; }
+    if (b.dataset.divemodel) { try { NB.aiSetDiveModel(b.dataset.divemodel); } catch (er) { } sh.paint(); return; }
     if (b.dataset.aideep != null) { try { NB.aiSetDeep(b.dataset.aideep === '1'); } catch (er) { } sh.paint(); return; }
     if (b.dataset.sens != null) { NB.setPref('sens', b.dataset.sens); setTimeout(sh.paint, 80); return; }
     if (b.dataset.tg) {
@@ -2204,7 +2217,8 @@ ${aiSection(step)}
 }
 
 function aiSection(step) {
-  const a = aiRead(), mm = MODELS.find(x => x.id === a.model) || MODELS[0];
+  const a = aiRead(), mm = MODELS.find(x => x.id === a.model) || MODELS[0], dm = MODELS.find(x => x.id === a.diveModel) || MODELS.find(x => x.id === HAIKU_ID);
+  const seg = (attr, cur) => `<div class="seg">${MODELS.map(m => `<button data-${attr}="${m.id}" class="${cur.id === m.id ? 'on' : ''}" aria-pressed="${cur.id === m.id}">${m.name}</button>`).join('')}</div>`;
   const t = AITEST ? `<div class="tst ${AITEST.st === 'ok' ? 'good' : AITEST.st === 'err' ? 'bad' : ''}">${AITEST.st === 'run' ? '<i class="spin"></i>Verbindung wird getestet …' : (AITEST.st === 'ok' ? '✓ ' : '') + esc(AITEST.msg || '')}</div>` : '';
   return `<h4 id="sAI">Claude: Stichpunkte &amp; Deep Dive</h4>
 <p class="muted">Für „Stichpunkte“ und „Deep Dive“ nutzt die App Claude mit deinem eigenen API-Schlüssel. Alles andere läuft weiter offline.</p>
@@ -2213,9 +2227,10 @@ ${a.key
     : `<div class="keyrow"><input class="in" id="sKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Claude-API-Schlüssel"><button class="btn sm pri" data-s="aikey">Speichern</button></div>${t}
 <p class="muted">So bekommst du einen: in der Claude Console anmelden → „API Keys“ → „Create Key“, kopieren und hier einfügen. Bezahlt wird nach Verbrauch über Guthaben in der Console – unabhängig von einem Claude-Abo.</p>
 <button class="btn lite sm" data-s="console">${I.ext}Console öffnen</button>`}
-<div class="wopt" style="align-items:flex-start"><span class="lb" style="padding-top:8px">Modell</span><div style="flex:1"><div class="seg">${MODELS.map(m => `<button data-model="${m.id}" class="${mm.id === m.id ? 'on' : ''}" aria-pressed="${mm.id === m.id}">${m.name}</button>`).join('')}</div><p class="muted" style="margin:6px 0 0">${esc(mm.sub)}. Grob: Stichpunkte ${esc(mm.bul)}, Deep Dive ${esc(mm.dive[0].replace(' $', ''))} $ (kompakt) bis ${esc(mm.dive[1])} (gründlich).</p></div></div>
-<div class="wopt"><span class="lb">Deep Dive</span><div class="seg">${[['0', 'Kompakt'], ['1', 'Gründlich']].map(([k, l]) => `<button data-aideep="${k}" class="${!!a.deep === (k === '1') ? 'on' : ''}" aria-pressed="${!!a.deep === (k === '1')}">${l}</button>`).join('')}</div></div>
-<p class="muted">Datenschutz: Erst wenn du „Stichpunkte“ oder „Deep Dive“ antippst, geht Text an Anthropic – das Transkript bzw. das Thema und auf Wunsch der Fensterinhalt. Audio, Bilder und Screenshots verlassen das Handy nicht. Lehnt das gewählte Modell eine Anfrage ab, springt automatisch ein anderes Claude-Modell ein; das steht dann beim Ergebnis.</p>`;
+<span class="lb2">Modell für Stichpunkte</span>${seg('model', mm)}<p class="muted" style="margin:6px 0 0">${esc(mm.sub)}. Grob ${esc(mm.bul)} pro Aufnahme.</p>
+<span class="lb2" style="margin-top:16px">Modell für den Deep Dive</span>${seg('divemodel', dm)}<p class="muted" style="margin:6px 0 0">${esc(dm.sub)}. Grob ${esc(dm.dive[0])} (kompakt) bis ${esc(dm.dive[1])} (gründlich)${dm.id === HAIKU_ID ? '. Lehnt Haiku ab, springt kein anderes Modell ein – dann einfach mit Opus nochmal' : ''}. Beim Start lässt sich das Modell auch für einen einzelnen Deep Dive ändern.</p>
+<div class="wopt"><span class="lb">Umfang</span><div class="seg">${[['0', 'Kompakt'], ['1', 'Gründlich']].map(([k, l]) => `<button data-aideep="${k}" class="${!!a.deep === (k === '1') ? 'on' : ''}" aria-pressed="${!!a.deep === (k === '1')}">${l}</button>`).join('')}</div></div>
+<p class="muted">Datenschutz: Erst wenn du „Stichpunkte“ oder „Deep Dive“ antippst, geht Text an Anthropic – das Transkript bzw. das Thema und auf Wunsch der Fensterinhalt. Audio, Bilder und Screenshots verlassen das Handy nicht. Lehnen Opus oder Sonnet eine Anfrage ab, springt automatisch ein anderes Claude-Modell ein; das steht dann beim Ergebnis.</p>`;
 }
 
 /* ================= Native Ereignisse ================= */

@@ -264,6 +264,9 @@ final class Bridge {
     public void aiSetModel(String m) { Ai.setModel(a, m); }
 
     @JavascriptInterface
+    public void aiSetDiveModel(String m) { Ai.setDiveModel(a, m); }
+
+    @JavascriptInterface
     public void aiSetDeep(boolean d) { Ai.setDeep(a, d); }
 
     /** kind: test | bullets | dive | tr – Antworten kommen als __native('ai', json). */

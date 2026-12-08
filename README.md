@@ -69,20 +69,24 @@ Tipps:
    Schlüssel erstellen.
 2. In der App: **Einstellungen → Claude** → Schlüssel einfügen → „Speichern“. Die App testet die
    Verbindung gleich mit.
-3. Modell und Umfang des Deep Dive wählen (kompakt oder gründlich).
+3. Fertig. Ab Werk schreibt **Opus 5.5** die Stichpunkte (beste Qualität, kostet nur Cents) und
+   **Haiku 5.5** macht den Deep Dive (am günstigsten). Beides lässt sich in den Einstellungen getrennt
+   ändern, das Modell für den Deep Dive auch beim Start für einen einzelnen Lauf; dort wählst du
+   auch den Umfang (kompakt oder gründlich).
 
 Ungefähre Kosten pro Lauf (bezahlt wird nach Verbrauch über die Console; nach jedem Deep Dive steht
 die geschätzte Summe im Dossier):
 
 | Modell | Stichpunkte | Deep Dive kompakt | Deep Dive gründlich |
 |---|---|---|---|
-| Opus 5.5 (Standard, beste Qualität) | 1–5 ct | 0,30–0,80 $ | 0,50–1,50 $ |
+| Opus 5.5 (beste Qualität; ab Werk für Stichpunkte) | 1–5 ct | 0,30–0,80 $ | 0,50–1,50 $ |
 | Sonnet 5.5 | 1–2 ct | 0,20–0,45 $ | 0,30–0,80 $ |
-| Haiku 5.5 | unter 0,1 ct | 0,08–0,12 $ | 0,12–0,20 $ |
+| Haiku 5.5 (am günstigsten; ab Werk für den Deep Dive) | unter 0,1 ct | 0,08–0,12 $ | 0,12–0,20 $ |
 
-Lehnt das gewählte Modell eine Anfrage aus Sicherheitsgründen ab (selten, etwa bei manchen Biologie-
+Lehnen Opus oder Sonnet eine Anfrage aus Sicherheitsgründen ab (selten, etwa bei manchen Biologie-
 oder IT-Sicherheitsthemen), springt automatisch ein anderes Claude-Modell ein. Das steht dann beim
-Ergebnis („Hier ist … eingesprungen“). Bei Haiku gibt es das nicht.
+Ergebnis („Hier ist … eingesprungen“). Bei Haiku gibt es das nicht: Lehnt Haiku einen Deep Dive ab,
+bietet die App „Mit Opus 5.5 nochmal“ an.
 
 **Ohne Schlüssel** geht es auch: „An Claude-App“ schickt den Text samt fertiger Anweisung an die
 Claude-App, „Kopieren“ legt beides in die Zwischenablage – dann läuft es über dein Claude-Abo statt
